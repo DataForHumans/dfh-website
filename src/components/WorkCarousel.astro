@@ -1,0 +1,50 @@
+<div class="home-section__heading">
+  <h2 id="h-work">Our work</h2>
+  <div class="selected-work__navigation">
+    <a href="/work/">View all work <span aria-hidden="true">↗</span></a>
+    <div class="selected-work__controls" data-work-controls hidden>
+      <button class="button" type="button" aria-label="Previous project" aria-controls="featured-projects" data-work-previous>Previous</button>
+      <button class="button" type="button" aria-label="Next project" aria-controls="featured-projects" data-work-next>Next</button>
+    </div>
+  </div>
+</div>
+<ul id="featured-projects" class="selected-work__list" role="list" aria-label="Featured projects">
+  <slot />
+</ul>
+
+<script>
+  const list = document.querySelector<HTMLElement>('#featured-projects');
+  const controls = document.querySelector<HTMLElement>('[data-work-controls]');
+  const previous = document.querySelector<HTMLButtonElement>('[data-work-previous]');
+  const next = document.querySelector<HTMLButtonElement>('[data-work-next]');
+
+  if (list && controls && previous && next) {
+    const cards = [...list.children];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    const tolerance = 2;
+
+    const update = () => {
+      const maxScroll = list.scrollWidth - list.clientWidth;
+      const overflowing = maxScroll > tolerance;
+      controls.hidden = !overflowing;
+      if (overflowing) list.tabIndex = 0;
+      else list.removeAttribute('tabindex');
+      previous.setAttribute('aria-disabled', String(list.scrollLeft <= tolerance));
+      next.setAttribute('aria-disabled', String(list.scrollLeft >= maxScroll - tolerance));
+    };
+
+    const move = (button: HTMLButtonElement, direction: number) => {
+      if (button.getAttribute('aria-disabled') === 'true') return;
+      const step = cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
+      list.scrollBy({ left: step * direction, behavior: reducedMotion.matches ? 'auto' : 'smooth' });
+    };
+
+    if (cards.length > 1) {
+      previous.addEventListener('click', () => move(previous, -1));
+      next.addEventListener('click', () => move(next, 1));
+      list.addEventListener('scroll', update, { passive: true });
+      new ResizeObserver(update).observe(list);
+      update();
+    }
+  }
+</script>

@@ -17,13 +17,13 @@ export const ENGAGEMENTS = {
     anchor: CONNECTION_MAP.anchor,
     label: 'Develop a strategy',
     name: 'Data Strategy Assessment',
-    summary: 'In four weeks, understand where your information and systems are holding you back and leave with a practical plan for what to do first.',
+    summary: 'In four weeks, see where your systems create extra work and get a plan for what to fix first.',
   },
   projects: {
     anchor: 'project-consulting',
     label: 'Get something done',
     name: 'Project-based and ongoing consulting',
-    summary: 'Bring us something you need to research, analyze, build or improve. We can work with you on a specific project or provide ongoing support.',
+    summary: 'Bring us a specific project to research, analyze, build or improve, or ask about ongoing support.',
   },
 } as const;
 
