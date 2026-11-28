@@ -4,7 +4,27 @@ export const SITE_NAME = 'Data for Humans';
 export const CONNECTION_MAP = {
   anchor: 'connection-map',
   name: 'The Connection Map',
-  subtitle: 'A four-week data strategy for your organization.',
+} as const;
+
+export const ENGAGEMENTS = {
+  sessions: {
+    anchor: 'strategy-sessions',
+    label: 'Explore the possibilities',
+    name: 'Data & AI Strategy Sessions',
+    summary: 'Two focused conversations to explore your challenges, identify opportunities, and find a practical place to begin.',
+  },
+  assessment: {
+    anchor: CONNECTION_MAP.anchor,
+    label: 'Develop a strategy',
+    name: 'Data Strategy Assessment',
+    summary: 'In four weeks, understand where your information and systems are holding you back and leave with a practical plan for what to do first.',
+  },
+  projects: {
+    anchor: 'project-consulting',
+    label: 'Get something done',
+    name: 'Project-based and ongoing consulting',
+    summary: 'Bring us something you need to research, analyze, build or improve. We can work with you on a specific project or provide ongoing support.',
+  },
 } as const;
 
 export const SERVICE_DESCRIPTION = 'Data, research and AI consulting for mission-driven organizations';
@@ -57,10 +77,10 @@ export type NoteType = keyof typeof NOTE_TYPES;
 
 /** Service names by slug, for the closing link on notes. Anchors on /services/. */
 export const SERVICE_NAMES: Record<string, string> = {
-  [CONNECTION_MAP.anchor]: CONNECTION_MAP.name,
+  [CONNECTION_MAP.anchor]: ENGAGEMENTS.assessment.name,
   'collective-impact-dashboards': 'Collective impact dashboards',
   'records-integration': 'Records and integration',
   'research-evaluation': 'Research and evaluation',
-  'ai-policy-training': 'AI policy and training',
+  'ai-policy-training': 'AI strategy and implementation',
   'data-leadership': 'Part-time data leadership',
 };

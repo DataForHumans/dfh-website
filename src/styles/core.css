@@ -40,6 +40,7 @@
 .core-index ul,
 .capability-list,
 .product-list,
+.strategy-steps,
 .roadmap__weeks {
   list-style: none;
   margin: 0;
@@ -48,6 +49,7 @@
 
 .core-index li,
 .capability-list li,
+.strategy-steps li,
 .product-list li {
   border-top: 1px solid var(--rule);
 }
@@ -59,6 +61,19 @@
   gap: var(--space-2);
   min-height: var(--touch-target);
 }
+
+.strategy-sessions {
+  border-top: 1px solid var(--rule);
+}
+
+.strategy-sessions > p,
+.capability-section .core-section__lead > p {
+  max-width: 62ch;
+}
+
+.strategy-steps { margin-block: var(--space-4); }
+.strategy-steps h3 { margin-top: var(--space-2); }
+.strategy-steps p { margin-bottom: 0; }
 
 .roadmap {
   --roadmap-padding: clamp(1rem, 4vw, 3.5rem);
@@ -401,6 +416,11 @@
   margin-top: var(--space-4);
 }
 
+.services-intro__audience {
+  max-width: 55ch;
+  margin: var(--space-3) 0 0;
+}
+
 @media (min-width: 48rem) {
   .services-intro .core-index ul {
     display: grid;
@@ -421,14 +441,6 @@
   .core-intro { padding-block: clamp(3.25rem, 5.3vw, 5.25rem); }
   .core-section { padding-block: clamp(3rem, 5vw, 5.15rem); }
   .roadmap { --roadmap-padding: clamp(2.4rem, 4.8vw, 4.2rem); }
-}
-
-
-.services-intro .services-intro__flagship {
-  padding-inline: var(--space-2);
-  background: var(--sage-wash);
-  color: var(--sage-deep);
-  font-weight: 600;
 }
 
 

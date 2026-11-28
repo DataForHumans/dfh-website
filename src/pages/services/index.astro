@@ -4,10 +4,11 @@ import Base from '../../layouts/Base.astro';
 import ConnectionMapSample from '../../components/ConnectionMapSample.astro';
 import Button from '../../components/Button.astro';
 import { SERVICE_SLUGS } from '../../content.config';
-import { BOOKING_URL, CONNECTION_MAP, PRODUCTS, SERVICE_NAMES } from '../../data/site';
+import { BOOKING_URL, CONNECTION_MAP, ENGAGEMENTS, PRODUCTS, SERVICE_NAMES } from '../../data/site';
 import '../../styles/core.css';
 
 const { donorOverlap, footprintReview } = PRODUCTS;
+const { sessions, assessment, projects } = ENGAGEMENTS;
 const [, ...capabilities] = SERVICE_SLUGS;
 
 const weeks = [
@@ -31,7 +32,7 @@ const offerings = {
     link: undefined,
   },
   'ai-policy-training': {
-    text: 'If your team is trying AI, we help you decide where it can save time, what information should stay private, and where staff judgment matters. We help write a plain-language policy, train staff and set up one tool at a time.',
+    text: 'Find where AI can help your organization. We identify practical opportunities, develop responsible AI policies, train your team, and help set up tools that reduce unnecessary work while protecting sensitive information and preserving human judgment.',
     link: { href: '/events/', label: 'See talks and events' },
   },
   'data-leadership': {
@@ -41,34 +42,56 @@ const offerings = {
 } satisfies Record<(typeof capabilities)[number], { text: string; link?: { href: string; label: string } }>;
 ---
 
-<Base title="Services" description="Get help with reporting, dashboards, records, evaluation and AI. Start with the Connection Map, our four-week data strategy engagement, or bring us a specific project.">
+<Base title="Services" description="Explore what data and AI could help you do, develop a four-week data strategy, or bring us a specific project. Consulting for mission-driven organizations.">
   <header class="editorial-frame core-intro services-intro">
     <div>
-      <h1>Data help for the work you do</h1>
-      <p class="lede">Maybe reporting takes too much staff time, or your partners can’t see their progress together. Bring us the problem you’re trying to solve. Most engagements start with a four-week data strategy.</p>
+      <h1>More time for the work that matters.</h1>
+      <p class="lede">Maybe reporting takes too much staff time, your systems don’t work together, or it’s difficult to know where to focus your resources. Bring us a specific project, or start with a focused strategy engagement.</p>
+      <p class="services-intro__audience">We help mission-driven organizations, including nonprofits, public agencies, local governments, community coalitions, foundations and educational institutions.</p>
     </div>
     <NetworkAccent variant="threads" placement="services-intro" />
-    <nav class="core-index" aria-label="On this page">
+    <nav class="core-index" aria-label="Ways to work with us">
       <ul role="list">
-        <li><a class="services-intro__flagship" href={`#${CONNECTION_MAP.anchor}`}>{CONNECTION_MAP.name} <span aria-hidden="true">↓</span></a></li>
-        {capabilities.map((slug) => (
-          <li><a href={`#${slug}`}>{SERVICE_NAMES[slug]} <span aria-hidden="true">↓</span></a></li>
+        {Object.values(ENGAGEMENTS).map(({ anchor, label }) => (
+          <li><a href={`#${anchor}`}>{label} <span aria-hidden="true">↓</span></a></li>
         ))}
       </ul>
     </nav>
   </header>
 
-  <section class="editorial-frame core-section roadmap" id={CONNECTION_MAP.anchor} aria-labelledby="h-connection-map">
+  <section class="editorial-frame core-section strategy-sessions" id={sessions.anchor} aria-labelledby="h-strategy-sessions">
+    <h2 id="h-strategy-sessions">{sessions.name}</h2>
+    <p class="lede">{sessions.summary}</p>
+    <ol class="core-columns strategy-steps" role="list">
+      <li>
+        <h3>Session 1. Brainstorm</h3>
+        <p>In 60 minutes, we talk about your mission, challenges, tools, information systems and ideas. Together, we explore where data, research or AI might help.</p>
+      </li>
+      <li>
+        <h3>Between sessions</h3>
+        <p>We organize the opportunities we discussed and consider practical ways your team could pursue them.</p>
+      </li>
+      <li>
+        <h3>Session 2. Debrief</h3>
+        <p>In 60 minutes, we review the most promising opportunities, discuss what’s realistic, and identify practical next steps.</p>
+      </li>
+    </ol>
+    <p>When we agree on scope, we can discuss a brief written summary of the opportunities and suggested next steps. There’s no obligation to book additional services.</p>
+    <Button href="/contact/">Ask about Strategy Sessions</Button>
+  </section>
+
+  <section class="editorial-frame core-section roadmap" id={assessment.anchor} aria-labelledby="h-connection-map">
     <span id="data-roadmap" class="legacy-service-anchor" aria-hidden="true"></span>
     <NetworkAccent variant="drift" placement="roadmap" />
     <div class="roadmap__heading">
-      <h2 id="h-connection-map">{CONNECTION_MAP.name}</h2>
-      <p class="lede">{CONNECTION_MAP.subtitle}</p>
-      <p>Find where your systems create extra work and decide what’s worth fixing first. The engagement has a fixed fee and scope. You own the strategy and can hand it to your team or any vendor, with no obligation to continue.</p>
+      <h2 id="h-connection-map">{assessment.name}</h2>
+      <p class="lede">{assessment.summary}</p>
+      <p>The engagement has a fixed fee and scope. You own the strategy and can hand it to your team or any vendor, with no obligation to continue.</p>
+      <p>{CONNECTION_MAP.name} is the process we use to build your strategy. See how it works in the example below.</p>
     </div>
     <ConnectionMapSample />
     <div class="roadmap__method">
-      <h3>How the four weeks work</h3>
+      <h3>Our Connection Map process</h3>
       <ol class="roadmap__weeks">
         {weeks.map(({ title, text }, index) => (
           <li><span class="mono">Week {index + 1}</span> <strong>{title}.</strong> {text}</li>
@@ -93,10 +116,11 @@ const offerings = {
     </div>
   </section>
 
-  <section class="editorial-frame core-section capability-section" aria-labelledby="h-after">
+  <section class="editorial-frame core-section capability-section" id={projects.anchor} aria-labelledby="h-after">
     <div class="core-section__lead">
-      <h2 id="h-after">Capabilities</h2>
-      <p>You can also come to us for any of these directly.</p>
+      <h2 id="h-after">{projects.name}</h2>
+      <p>{projects.summary} You can start directly with any of these capabilities.</p>
+      <Button href="/contact/">Tell us about your project</Button>
     </div>
     <ul class="capability-list" role="list">
       {capabilities.map((slug) => {
