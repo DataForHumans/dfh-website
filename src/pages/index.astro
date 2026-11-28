@@ -10,6 +10,7 @@ import { BOOKING_URL, CONNECTION_MAP, SERVICE_NAMES, SERVICE_DESCRIPTION, SITE_N
 import { getUpcomingEvents, getWork, outcomeOf, workAnchor, workLink } from '../lib/content';
 import { formatDate, isoDate } from '../lib/dates';
 
+const heroIntro = 'We help you bring information together, make better decisions, and devote more of your resources to the work that matters.';
 const [nextEvent] = await getUpcomingEvents();
 const [, ...capabilities] = SERVICE_SLUGS;
 
@@ -39,14 +40,13 @@ const figures = [
 ];
 ---
 
-<Base title={SITE_NAME} description={`${SERVICE_DESCRIPTION}. We help nonprofits, public agencies and cities bring information together and make better decisions for the people they serve.`}>
+<Base title={SITE_NAME} description={`${SERVICE_DESCRIPTION}. ${heroIntro}`}>
   <div class="home-field">
     <header class="editorial-frame home-hero">
       <div class="home-hero__copy">
-        <h1>We see the world <span>in connections.</span></h1>
-        <p class="home-hero__philosophy">Between people, between data points, and between organizations and their communities.</p>
-        <p class="home-hero__intro">We help nonprofits, public agencies and cities bring information together, see relationships more clearly, and make better decisions for the people they serve.</p>
+        <h1>Do more good <span>with data.</span></h1>
         <p class="home-hero__service">{SERVICE_DESCRIPTION}.</p>
+        <p class="home-hero__intro">{heroIntro}</p>
         <p class="actions">
           <Button href={BOOKING_URL} primary>Book a free call</Button>
           <Button href="/work/">See our work</Button>

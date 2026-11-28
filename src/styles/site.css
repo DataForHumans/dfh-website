@@ -286,12 +286,12 @@ a:hover {
 .home-hero {
   position: relative;
   z-index: 2;
-  padding-block: clamp(2.35rem, 6vw, 6rem) 1.1rem;
+  padding-block: clamp(2.35rem, 5.3vw, 5.3rem) 1.1rem;
 }
 
 .home-hero h1 {
   margin: 0 0 clamp(0.85rem, 2vw, 1.75rem);
-  font-size: clamp(2.1rem, 10.7vw, 5.3rem);
+  font-size: clamp(2.1rem, 10.7vw, 4.5rem);
   letter-spacing: -0.045em;
   line-height: 0.98;
   text-wrap: initial;
@@ -299,23 +299,18 @@ a:hover {
 
 .home-hero h1 span { display: block; }
 
-.home-hero__philosophy {
-  max-width: 38ch;
-  margin: 0 0 var(--space-2);
-  color: var(--sage-text);
-  font: italic 400 clamp(1.28rem, 1rem + 0.75vw, 1.68rem) / 1.28 var(--font-display);
-}
-
-.home-hero__intro,
 .home-hero__service {
-  max-width: 51ch;
-  margin: 0 0 var(--space-2);
-}
-
-.home-hero__service {
+  max-width: 34ch;
+  margin: 0 0 0.65rem;
   color: var(--sage-deep);
-  font-size: var(--text-small);
+  font-size: clamp(1.12rem, 1rem + 0.55vw, 1.5rem);
   font-weight: 600;
+  line-height: 1.35;
+}
+
+.home-hero__intro {
+  max-width: 43ch;
+  margin: 0;
 }
 
 .home-hero .actions {
@@ -327,14 +322,14 @@ a:hover {
 
 @media (min-width: 55rem) {
   .home-hero {
-    padding-block-end: clamp(3.25rem, 7vw, 7rem);
+    padding-block-end: clamp(2.65rem, 5.2vw, 5.25rem);
   }
 
   .home-hero h1 {
-    font-size: clamp(3.25rem, 7.5vw, 7.4rem);
+    font-size: clamp(3.4rem, 6.35vw, 6.1rem);
   }
 
-  .home-hero__copy { max-width: 74%; }
+  .home-hero__copy { max-width: 49%; }
 
   .home-field .figures__list {
     width: min(84% - 2 * var(--gutter), var(--editorial-max));
