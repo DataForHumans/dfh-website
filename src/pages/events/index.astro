@@ -1,35 +1,41 @@
 ---
 import Base from '../../layouts/Base.astro';
 import SupportHeader from '../../components/SupportHeader.astro';
+import Button from '../../components/Button.astro';
 import EventItem from '../../components/EventItem.astro';
 import { getPastEvents, getUpcomingEvents } from '../../lib/content';
 
 const upcoming = await getUpcomingEvents();
 const past = await getPastEvents();
-const sections = [
-  { id: 'h-upcoming', title: 'Upcoming events', events: upcoming },
-  { id: 'h-past', title: 'Past events', events: past },
-];
 ---
 
-<Base accent="threads" title="Talks and events" description="Find upcoming workshops and talks about data and AI for nonprofits and public agencies.">
+<Base accent="threads" title="Talks and events" description="Find upcoming public events or invite Data for Humans to lead a talk or workshop about data and AI for your team.">
   <SupportHeader title="Talks and events">
     <p class="lede">Join us for talks and working sessions on questions your team faces about data and AI.</p>
   </SupportHeader>
 
   <div class="editorial-frame events-page">
-    {sections.filter(({ id, events }) => id === 'h-upcoming' || events.length > 0).map(({ id, title, events }) => (
-      <section aria-labelledby={id}>
-        <h2 id={id}>{title}</h2>
-        {events.length > 0 ? (
-          <ul class="entry-list" role="list">
-            {events.map((event) => <li><EventItem event={event} headingLevel={3} /></li>)}
-          </ul>
-        ) : (
-          <p class="events-page__empty">No upcoming events are scheduled.</p>
-        )}
+    <aside class="events-page__host" id="host-a-talk" aria-label="Host a talk or workshop">
+      <p>We also lead private talks and workshops for teams, boards and networks on AI policy, program evaluation and shared data.</p>
+      <Button href="/contact/">Get in touch about hosting a talk or workshop</Button>
+    </aside>
+    <section aria-labelledby="h-upcoming">
+      <h2 id="h-upcoming">Upcoming events</h2>
+      {upcoming.length ? (
+        <ul class="entry-list" role="list">
+          {upcoming.map((event) => <li><EventItem event={event} headingLevel={3} /></li>)}
+        </ul>
+      ) : (
+        <p class="events-page__empty">No upcoming events are scheduled.</p>
+      )}
+    </section>
+    {past.length > 0 && (
+      <section class="events-page__past" aria-labelledby="h-past">
+        <h2 id="h-past">Past events</h2>
+        <ul class="entry-list" role="list">
+          {past.map((event) => <li><EventItem event={event} headingLevel={3} /></li>)}
+        </ul>
       </section>
-    ))}
-    <p class="events-page__invitation"><a href="/contact/">Get in touch about hosting a talk or workshop</a></p>
+    )}
   </div>
 </Base>

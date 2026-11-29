@@ -2,17 +2,15 @@
 /** Shared body of /notes/ and the type pages /notes/<type>/. */
 import SupportHeader from './SupportHeader.astro';
 import NoteList from './NoteList.astro';
-import { NOTE_TYPES, type NoteType } from '../data/site';
+import type { NoteType } from '../data/site';
 import type { Note } from '../lib/content';
 
 interface Props {
   title: string;
   notes: Note[];
-  /** Types that have at least one note. Only these get a filter link. */
-  types: NoteType[];
   current?: NoteType;
 }
-const { title, notes, types, current } = Astro.props;
+const { title, notes, current } = Astro.props;
 ---
 
 <SupportHeader title={title}>
@@ -26,20 +24,7 @@ const { title, notes, types, current } = Astro.props;
 
 <div class="editorial-frame notes-index">
   <div class="notes-index__tools">
-    {types.length > 0 && (
-      <nav aria-label="Filter notes by type">
-        <ul class="notes-index__filters" role="list">
-          <li><a href="/notes/" aria-current={!current ? 'page' : undefined}>All</a></li>
-          {types.map((type) => (
-            <li>
-              <a href={`/notes/${type}/`} aria-current={current === type ? 'page' : undefined}>
-                {NOTE_TYPES[type].plural}
-              </a>
-            </li>
-          ))}
-        </ul>
-      </nav>
-    )}
+    {current && <a href="/notes/">All notes</a>}
     <a class="notes-index__rss" href="/notes/rss.xml">RSS feed</a>
   </div>
 

@@ -1,74 +1,105 @@
 ---
+import { Image } from 'astro:assets';
 import NetworkAccent from '../../components/NetworkAccent.astro';
 import Base from '../../layouts/Base.astro';
 import ConnectionMapSample from '../../components/ConnectionMapSample.astro';
 import Button from '../../components/Button.astro';
 import { SERVICE_SLUGS } from '../../content.config';
-import { BOOKING_URL, CONNECTION_MAP, PRODUCTS, SERVICE_NAMES } from '../../data/site';
+import { BOOKING_URL, CONNECTION_MAP, ENGAGEMENTS, PRODUCTS, SERVICE_NAMES } from '../../data/site';
 import '../../styles/core.css';
+import donorOverlapImage from '../../assets/products/donor-overlap.png';
+import footprintReviewImage from '../../assets/products/footprint-review.png';
+import parcelwiseImage from '../../assets/products/parcelwise.jpg';
 
 const { donorOverlap, footprintReview } = PRODUCTS;
+const { sessions, assessment, projects } = ENGAGEMENTS;
 const [, ...capabilities] = SERVICE_SLUGS;
 
 const weeks = [
-  { title: 'Listen', text: 'We talk with four to six people about your mission, what staff know, and the processes and systems they use.' },
-  { title: 'Map', text: 'We trace how information moves and where systems or processes remain disconnected.' },
-  { title: 'Connect', text: 'We identify ways to bring information together, answer important questions, and reduce extra work.' },
-  { title: 'Plan', text: 'We prioritize improvements and walk leadership or the board through a practical data strategy you own.' },
+  { title: 'Listen', text: 'We talk with four to six people about your mission, what staff know, and the systems they use.' },
+  { title: 'Map', text: 'We trace how information moves and where it gets disconnected.' },
+  { title: 'Connect', text: 'We find ways to bring information together and reduce extra work.' },
+  { title: 'Plan', text: 'We prioritize improvements and walk leadership or the board through a strategy you own.' },
 ];
 
 const offerings = {
   'collective-impact-dashboards': {
-    text: 'When several agencies share a goal, they should be able to see their progress together. We build live dashboards that partners and the public can understand, and help agencies agree on what to share and how to keep it current.',
+    text: 'Live dashboards that let partner agencies and the public see shared progress. We help agencies agree on what to share and how to keep it current.',
     link: { href: '/work/#any-path-home', label: 'See the Any Path Home project' },
   },
   'records-integration': {
-    text: 'If your staff have to make the same records agree across several systems, we clean and match those records, connect systems where we can, and automate recurring reports.',
+    text: 'We clean and match records across your systems, connect them where we can, and automate recurring reports.',
     link: { href: '/work/#crowded-closet', label: 'See the Crowded Closet project' },
   },
   'research-evaluation': {
-    text: 'Find out who your program is reaching and where it could serve people better. We analyze records, use interviews and surveys, and map how teams or coalitions work. We explain what we found, how we found it and where the evidence is limited.',
+    text: 'Learn who your program reaches and where it could serve people better. We use records, interviews and surveys, and we say plainly where the evidence is limited.',
     link: undefined,
   },
   'ai-policy-training': {
-    text: 'If your team is trying AI, we help you decide where it can save time, what information should stay private, and where staff judgment matters. We help write a plain-language policy, train staff and set up one tool at a time.',
+    text: 'We find where AI can genuinely help, write responsible AI policies, train your team, and implement tools that cut repetitive work while protecting sensitive information and keeping staff judgment in charge.',
     link: { href: '/events/', label: 'See talks and events' },
   },
   'data-leadership': {
-    text: "When decisions about data keep coming up and a full-time senior hire is out of reach, we can serve as your data lead a few days a month.",
+    text: 'When a full-time senior data hire is out of reach, we can serve as your data lead a few days a month.',
     link: undefined,
   },
 } satisfies Record<(typeof capabilities)[number], { text: string; link?: { href: string; label: string } }>;
 ---
 
-<Base title="Services" description="Get help with reporting, dashboards, records, evaluation and AI. Start with the Connection Map, our four-week data strategy engagement, or bring us a specific project.">
+<Base title="Services" description="Explore what data and AI could help you do, develop a four-week data strategy, or bring us a specific project. Consulting for mission-driven organizations.">
   <header class="editorial-frame core-intro services-intro">
     <div>
-      <h1>Data help for the work you do</h1>
-      <p class="lede">Maybe reporting takes too much staff time, or your partners can’t see their progress together. Bring us the problem you’re trying to solve. Most engagements start with a four-week data strategy.</p>
+      <h1>Use the data you already have to grow your impact.</h1>
+      <p class="lede">We help nonprofits, public agencies, coalitions, foundations and schools bring information together, make better decisions, and devote more of their resources to the work that matters.</p>
     </div>
     <NetworkAccent variant="threads" placement="services-intro" />
-    <nav class="core-index" aria-label="On this page">
+    <nav class="core-index" aria-label="Ways to work with us">
       <ul role="list">
-        <li><a class="services-intro__flagship" href={`#${CONNECTION_MAP.anchor}`}>{CONNECTION_MAP.name} <span aria-hidden="true">↓</span></a></li>
-        {capabilities.map((slug) => (
-          <li><a href={`#${slug}`}>{SERVICE_NAMES[slug]} <span aria-hidden="true">↓</span></a></li>
+        {Object.values(ENGAGEMENTS).map(({ anchor, label }) => (
+          <li><a href={`#${anchor}`}>{label} <span aria-hidden="true">↓</span></a></li>
         ))}
       </ul>
     </nav>
   </header>
 
-  <section class="editorial-frame core-section roadmap" id={CONNECTION_MAP.anchor} aria-labelledby="h-connection-map">
+  <section class="editorial-frame core-section strategy-sessions" id={sessions.anchor} aria-labelledby="h-strategy-sessions">
+    <p class="eyebrow">{sessions.name}</p>
+    <h2 id="h-strategy-sessions">{sessions.label}</h2>
+    <p class="lede">{sessions.summary}</p>
+    <p class="strategy-sessions__fee">$500 flat fee <span aria-hidden="true">·</span> Two 60-minute sessions</p>
+    <ol class="core-columns strategy-steps" role="list">
+      <li>
+        <h3>Session 1. Brainstorm</h3>
+        <p>We discuss your mission, challenges, tools and information, and explore where data, research or AI might help.</p>
+      </li>
+      <li>
+        <h3>Between sessions</h3>
+        <p>We organize what we learned and consider practical ways to pursue the opportunities.</p>
+      </li>
+      <li>
+        <h3>Session 2. Debrief</h3>
+        <p>We review the most promising opportunities and agree on realistic next steps.</p>
+      </li>
+    </ol>
+    <p>A brief written summary can be part of the scope we agree on. There’s no obligation to book additional services.</p>
+    <p class="actions">
+      <Button href="/contact/">Ask about Strategy Sessions</Button>
+      <Button href={BOOKING_URL}>Book a free 30-minute call</Button>
+    </p>
+  </section>
+
+  <section class="editorial-frame core-section roadmap" id={assessment.anchor} aria-labelledby="h-connection-map">
     <span id="data-roadmap" class="legacy-service-anchor" aria-hidden="true"></span>
     <NetworkAccent variant="drift" placement="roadmap" />
     <div class="roadmap__heading">
-      <h2 id="h-connection-map">{CONNECTION_MAP.name}</h2>
-      <p class="lede">{CONNECTION_MAP.subtitle}</p>
-      <p>Find where your systems create extra work and decide what’s worth fixing first. The engagement has a fixed fee and scope. You own the strategy and can hand it to your team or any vendor, with no obligation to continue.</p>
+      <p class="eyebrow">{assessment.name}</p>
+      <h2 id="h-connection-map">{assessment.label}</h2>
+      <p class="lede">{assessment.summary}</p>
+      <p>The fee and scope are fixed. You own the strategy and can hand it to your team or any vendor. The example below shows {CONNECTION_MAP.name}, the process we use.</p>
     </div>
     <ConnectionMapSample />
     <div class="roadmap__method">
-      <h3>How the four weeks work</h3>
+      <h3>Our Connection Map process</h3>
       <ol class="roadmap__weeks">
         {weeks.map(({ title, text }, index) => (
           <li><span class="mono">Week {index + 1}</span> <strong>{title}.</strong> {text}</li>
@@ -93,10 +124,12 @@ const offerings = {
     </div>
   </section>
 
-  <section class="editorial-frame core-section capability-section" aria-labelledby="h-after">
+  <section class="editorial-frame core-section capability-section" id={projects.anchor} aria-labelledby="h-after">
     <div class="core-section__lead">
-      <h2 id="h-after">Capabilities</h2>
-      <p>You can also come to us for any of these directly.</p>
+      <p class="eyebrow">{projects.name}</p>
+      <h2 id="h-after">{projects.label}</h2>
+      <p>{projects.summary}</p>
+      <Button href="/contact/">Tell us about your project</Button>
     </div>
     <ul class="capability-list" role="list">
       {capabilities.map((slug) => {
@@ -116,16 +149,26 @@ const offerings = {
     <h2 id="h-products">Products from our practice</h2>
     <ul class="core-columns product-list" role="list">
       <li>
+        <figure class="product-list__image">
+          <Image src={donorOverlapImage} alt="Donor Overlap logo: two overlapping circles with a person at their shared center." width={640} format="webp" />
+        </figure>
         <h3>Donor Overlap</h3>
         <p>Links donor, volunteer and event records so you can see who gives time, money or both.</p>
         <p>{donorOverlap.live ? <a href={donorOverlap.url}>{donorOverlap.domain}</a> : donorOverlap.domain}</p>
       </li>
       <li>
+        <figure class="product-list__image">
+          <Image src={footprintReviewImage} alt="Footprint Review example: past roles and future directions drawn as lines meeting at one throughline, “translate complexity into action.”" width={800} format="webp" />
+        </figure>
         <h3>Footprint Review</h3>
-        <p>Gathers what your organization knows and has achieved, from staff interviews and the documents you already have, so you can find it and tell your story.</p>
+        <p>Gathers what your organization knows and has achieved, from staff interviews and your documents, so you can find it and tell your story.</p>
         <p>{footprintReview.live ? <a href={footprintReview.url}>{footprintReview.name}</a> : footprintReview.name}</p>
       </li>
       <li>
+        <figure class="product-list__image">
+          <Image src={parcelwiseImage} alt="Parcelwise demo map of Rochester, Minnesota, with parcels shaded purple by score and top leads outlined." width={800} format="webp" />
+          <figcaption>Rochester, MN demo. Imagery © Esri, Maxar, Earthstar Geographics.</figcaption>
+        </figure>
         <h3>Parcelwise</h3>
         <p>Scores every parcel in a city or county against zoning, land value and vacancy data, for economic development teams. In development; <a href="/contact/">ask us about early access</a>.</p>
       </li>

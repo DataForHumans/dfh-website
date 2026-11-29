@@ -1,5 +1,5 @@
 ---
-title: Any Path Home, Olmsted County
+title: Any Path Home, Olmsted County, MN
 client: Any Path Home
 service: Collective impact
 sector: Homelessness

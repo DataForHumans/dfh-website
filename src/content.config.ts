@@ -57,6 +57,8 @@ const notes = defineCollection({
         url: z.url().optional(),
         image: image().optional(),
         imageAlt: z.string().optional(),
+        /** A built-in exhibit, placed where the body has <div data-note-exhibit></div>. */
+        exhibit: z.enum(['volunteer-age']).optional(),
       })
       .refine((n) => !n.image || (n.imageAlt && n.imageAlt.trim().length > 0), {
         message: 'imageAlt is required when image is set',
@@ -102,6 +104,9 @@ const work = defineCollection({
         quoteSource: z.string().optional(),
         logo: image().optional(),
         logoAlt: z.string().optional(),
+        exhibit: image().optional(),
+        exhibitAlt: z.string().trim().min(1).optional(),
+        exhibitCaption: z.string().trim().min(1).optional(),
       })
       .refine((w) => w.anonymized || w.client, {
         message: 'Set client, or set anonymized: true',
@@ -118,6 +123,10 @@ const work = defineCollection({
       .refine((w) => !w.link || w.linkLabel, {
         message: 'linkLabel is required when link is set',
         path: ['linkLabel'],
+      })
+      .refine((w) => !w.exhibit || (w.exhibitAlt && w.exhibitCaption), {
+        message: 'exhibitAlt and exhibitCaption are required when exhibit is set',
+        path: ['exhibit'],
       }),
 });
 

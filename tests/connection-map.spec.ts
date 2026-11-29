@@ -39,10 +39,11 @@ function item(page: Page, id: string): Locator {
 
 test('Home links to the canonical offering and the old fragment still reaches it', async ({ page }) => {
   await page.goto('/');
-  const link = page.getByRole('link', { name: 'Explore the Connection Map' });
+  const link = page.getByRole('link', { name: 'Develop a strategy' });
   await expect(link).toHaveAttribute('href', '/services/#connection-map');
   await page.goto('/services/#data-roadmap');
-  await expect(page.locator('#connection-map h2').first()).toHaveText('The Connection Map');
+  await expect(page.locator('#connection-map h2').first()).toHaveText('Develop a strategy');
+  await expect(page.locator('#connection-map .eyebrow').first()).toHaveText('Data Strategy Assessment');
   await expect(page.locator('#data-roadmap')).toHaveCount(1);
   const offset = await page.locator('#data-roadmap').evaluate(node =>
     node.getBoundingClientRect().top - node.closest('section')!.getBoundingClientRect().top);
@@ -311,7 +312,9 @@ test('the dedicated layouts retain a selection across resizes without overflow',
   await page.setViewportSize({ width: 1120, height: 900 });
   await open(page);
   await stage(page, 'Plan').click();
+  await page.mouse.move(0, 0);
   await expect(svg(page)).toHaveAttribute('viewBox', '0 0 1000 410');
+  await expect(stage(page, 'Plan')).toHaveAttribute('aria-current', 'true');
   for (const width of [320, 390, 720, 900, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     await expect(svg(page)).toHaveAttribute('viewBox', width <= 720 ? '0 0 360 520' : '0 0 1000 410');

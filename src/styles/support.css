@@ -6,7 +6,6 @@
 }
 
 .notes-index__tools,
-.notes-index__filters,
 .support-actions[role='list'] {
   display: flex;
   flex-wrap: wrap;
@@ -20,7 +19,6 @@
   padding-block: var(--space-1);
 }
 
-.notes-index__filters,
 .notes-list {
   list-style: none;
   margin: 0;
@@ -29,8 +27,7 @@
 
 .notes-index__tools a,
 .note-article__back,
-.events-page .event__links a,
-.events-page__invitation a {
+.events-page .event__links a {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -38,15 +35,7 @@
   min-width: var(--touch-target);
 }
 
-.notes-index__filters a {
-  padding-inline: var(--space-2);
-}
-
-.notes-index__filters a[aria-current='page'] {
-  background: var(--sage-wash);
-  color: var(--sage-deep);
-  text-decoration-thickness: 2px;
-}
+.notes-index__rss { margin-inline-start: auto; }
 
 .notes-index__empty {
   padding-block: var(--space-4);
@@ -200,11 +189,31 @@
   margin-left: 0;
 }
 
-.events-page__invitation {
-  border-top: 1px solid var(--rule);
-  margin: var(--space-3) 0 0;
-  padding-top: var(--space-2);
+.events-page__host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--sage-wash);
 }
+
+.events-page__host p { max-width: 52ch; margin: 0; }
+
+.events-page > .events-page__host + section {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Past events sit below a heavier rule so the archive reads as its own part. */
+.events-page > .events-page__past {
+  margin-top: var(--space-6);
+  border-top: 2px solid var(--ink);
+}
+
+.events-page__past .event { color: color-mix(in srgb, var(--ink) 88%, var(--cream)); }
 
 .events-page__empty,
 .contact-details p {

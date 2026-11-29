@@ -13,11 +13,12 @@ import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import '../../styles/support.css';
 import NotesIndex from '../../components/NotesIndex.astro';
+import VolunteerAgeChart from '../../components/VolunteerAgeChart.astro';
 import { getNotes, getPerson, type Note } from '../../lib/content';
 import { formatDate, isoDate } from '../../lib/dates';
 import { CONNECTION_MAP, NOTE_TYPES, SERVICE_NAMES, type NoteType } from '../../data/site';
 
-type Props = { kind: 'note'; note: Note } | { kind: 'type'; type: NoteType; notes: Note[]; types: NoteType[] };
+type Props = { kind: 'note'; note: Note } | { kind: 'type'; type: NoteType; notes: Note[] };
 
 export const getStaticPaths = (async () => {
   const notes = await getNotes();
@@ -35,7 +36,7 @@ export const getStaticPaths = (async () => {
     ...notes.map((note) => ({ params: { slug: note.id }, props: { kind: 'note' as const, note } })),
     ...types.map((type) => ({
       params: { slug: type },
-      props: { kind: 'type' as const, type, notes: notes.filter((n) => n.data.type === type), types },
+      props: { kind: 'type' as const, type, notes: notes.filter((n) => n.data.type === type) },
     })),
   ];
 }) satisfies GetStaticPaths;
@@ -45,8 +46,14 @@ let rendered: Awaited<ReturnType<typeof render>> | undefined;
 let authorName = '';
 const noteService = props.kind === 'note' && props.note.data.service;
 const serviceAnchor = noteService === 'data-roadmap' ? CONNECTION_MAP.anchor : noteService;
+// A note with a built-in exhibit marks its place in the body with
+// <div data-note-exhibit></div>; the body is rendered in two parts around it.
+const EXHIBIT_MARK = /<div data-note-exhibit[^>]*><\/div>/;
+let bodyParts: string[] | undefined;
 if (props.kind === 'note') {
   rendered = await render(props.note);
+  const html = props.note.rendered?.html;
+  if (props.note.data.exhibit && html && EXHIBIT_MARK.test(html)) bodyParts = html.split(EXHIBIT_MARK);
   const author = await getPerson(props.note.data.author);
   authorName = author.data.knownAs ?? author.data.name;
 }
@@ -59,7 +66,7 @@ if (props.kind === 'note') {
       title={`Notes: ${NOTE_TYPES[props.type].plural}`}
       description={`${NOTE_TYPES[props.type].plural} from the Data for Humans team.`}
     >
-      <NotesIndex title={NOTE_TYPES[props.type].plural} notes={props.notes} types={props.types} current={props.type} />
+      <NotesIndex title={NOTE_TYPES[props.type].plural} notes={props.notes} current={props.type} />
     </Base>
   ) : (
     <Base accent="drift" title={props.note.data.title} description={props.note.data.summary} ogType="article">
@@ -77,7 +84,17 @@ if (props.kind === 'note') {
         {props.note.data.image && props.note.data.imageAlt && (
           <Image class="note__image" src={props.note.data.image} alt={props.note.data.imageAlt} width={960} />
         )}
-        <div class="prose note-article__prose">{rendered && <rendered.Content />}</div>
+        <div class="prose note-article__prose">
+          {bodyParts ? (
+            <>
+              <Fragment set:html={bodyParts[0]} />
+              {props.kind === 'note' && props.note.data.exhibit === 'volunteer-age' && <VolunteerAgeChart />}
+              <Fragment set:html={bodyParts.slice(1).join('')} />
+            </>
+          ) : (
+            rendered && <rendered.Content />
+          )}
+        </div>
         {serviceAnchor && (
           <p class="note__service">
             Related service:{' '}

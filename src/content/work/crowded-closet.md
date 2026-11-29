@@ -1,5 +1,5 @@
 ---
-title: Crowded Closet, Iowa City
+title: Crowded Closet, Iowa City, IA
 client: Crowded Closet
 service: Records and integration
 sector: Nonprofit retail

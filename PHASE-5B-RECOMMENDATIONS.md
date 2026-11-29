@@ -1,5 +1,7 @@
 # Phase 5B creative direction
 
+Historical record of the Phase 5B design selection. See [CLAUDE.md](CLAUDE.md) for the current homepage, service naming and site structure.
+
 ## Owner direction
 
 Connectedness is the organizing principle for Data for Humans. The owner-approved [manifesto](BRAND-MANIFESTO.md) guides copy, composition, photography, network artwork, and information design.

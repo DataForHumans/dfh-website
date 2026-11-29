@@ -1,17 +1,23 @@
 ---
-title: A university recruitment team
+title: A university enrollment team
 anonymized: true
 service: Analysis
 sector: Higher education
-order: 4
-public: false
-featured: false
+order: 3
+featured: true
+exhibit: ../../assets/work/enrollment-funnel-forecast.png
+exhibitAlt: "Illustrative recruitment funnel with five stages, from first contact to enrollment. Each stage shows the share observed so far, a forecast range and the level expected by the end of the cycle."
+exhibitCaption: Illustrative example of a recruitment forecast.
 ---
 
 ### The challenge
 
-Advertising, email, texts and calls ran through several systems, each counting success its own way, and no single view showed which efforts led to enrollment.
+Outreach runs across several systems, so the enrollment team can't see how prospective students move from first contact to enrollment.
 
-### What we are working on
+### The approach
 
-We are tracing each prospective student's path from first contact to enrollment and flagging what isn't tracked well enough to guide spending.
+We are tracing each step across the records, forecasting how many people may move forward at each stage, and checking those forecasts against earlier recruitment cycles.
+
+### What this could make possible
+
+The team could spot a program that needs attention during a cycle, while staff add the context records can't capture. This work is in progress.

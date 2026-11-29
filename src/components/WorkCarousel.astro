@@ -1,0 +1,119 @@
+<div class="home-section__heading">
+  <h2 id="h-work">Our work</h2>
+  <div class="selected-work__navigation">
+    <a href="/work/">View all work <span aria-hidden="true">↗</span></a>
+  </div>
+</div>
+<div class="selected-work__carousel" role="group" aria-roledescription="carousel" aria-label="Featured projects carousel" data-work-carousel>
+  <ul id="featured-projects" class="selected-work__list" role="list" aria-label="Featured projects" aria-live="polite">
+    <slot />
+  </ul>
+  <div class="selected-work__controls" data-work-controls hidden>
+    <button class="button" type="button" aria-controls="featured-projects" data-work-toggle>
+      <span data-work-toggle-label>Pause</span><span class="visually-hidden"> automatic rotation</span>
+    </button>
+    <button class="button" type="button" aria-label="Previous project" aria-controls="featured-projects" data-work-previous><span aria-hidden="true">←</span></button>
+    <p class="mono selected-work__position" aria-hidden="true" data-work-position></p>
+    <button class="button" type="button" aria-label="Next project" aria-controls="featured-projects" data-work-next><span aria-hidden="true">→</span></button>
+  </div>
+</div>
+
+<script>
+  /*
+   * One project at a time. The list is a horizontal scroll-snap track, so
+   * without JavaScript every project is still reachable by scrolling or Tab.
+   * With JavaScript, the projects rotate every ROTATE_MS until the reader
+   * pauses, chooses a project, or hovers or focuses inside the carousel.
+   * Reduced motion starts paused. Hidden tabs never rotate.
+   */
+  const ROTATE_MS = 8000;
+  const root = document.querySelector<HTMLElement>('[data-work-carousel]');
+  const list = root?.querySelector<HTMLElement>('#featured-projects');
+  const controls = root?.querySelector<HTMLElement>('[data-work-controls]');
+  const toggle = root?.querySelector<HTMLButtonElement>('[data-work-toggle]');
+  const toggleLabel = root?.querySelector<HTMLElement>('[data-work-toggle-label]');
+  const previous = root?.querySelector<HTMLButtonElement>('[data-work-previous]');
+  const next = root?.querySelector<HTMLButtonElement>('[data-work-next]');
+  const position = root?.querySelector<HTMLElement>('[data-work-position]');
+
+  if (root && list && controls && toggle && toggleLabel && previous && next && position && list.children.length > 1) {
+    const slides = [...list.children] as HTMLElement[];
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    let index = 0;
+    let playing = !reducedMotion.matches;
+    let held = false; // hover or focus inside the carousel
+    let timer: number | undefined;
+
+    slides.forEach((slide, i) => {
+      slide.setAttribute('aria-roledescription', 'slide');
+      slide.setAttribute('aria-label', `${i + 1} of ${slides.length}`);
+    });
+
+    const offset = () => slides[index].offsetLeft - slides[0].offsetLeft;
+
+    const render = () => {
+      position.textContent = `${index + 1} / ${slides.length}`;
+      slides.forEach((slide, i) => {
+        const current = i === index;
+        slide.toggleAttribute('inert', !current);
+        slide.setAttribute('aria-hidden', String(!current));
+      });
+      toggleLabel.textContent = playing ? 'Pause' : 'Play';
+      toggle.setAttribute('aria-pressed', String(!playing));
+      // Announce changes the reader makes, not automatic ones.
+      list.setAttribute('aria-live', playing ? 'off' : 'polite');
+    };
+
+    const show = (target: number, smooth = true) => {
+      index = (target + slides.length) % slides.length;
+      list.scrollTo({ left: offset(), behavior: smooth && !reducedMotion.matches ? 'smooth' : 'auto' });
+      render();
+    };
+
+    const schedule = () => {
+      window.clearTimeout(timer);
+      if (playing && !held && !document.hidden) timer = window.setTimeout(() => { show(index + 1); schedule(); }, ROTATE_MS);
+    };
+
+    const choose = (target: number) => {
+      playing = false;
+      show(target);
+      schedule();
+    };
+
+    toggle.addEventListener('click', () => {
+      playing = !playing;
+      render();
+      schedule();
+    });
+    previous.addEventListener('click', () => choose(index - 1));
+    next.addEventListener('click', () => choose(index + 1));
+
+    root.addEventListener('pointerenter', () => { held = true; schedule(); });
+    root.addEventListener('pointerleave', () => { held = false; schedule(); });
+    root.addEventListener('focusin', () => { held = true; schedule(); });
+    root.addEventListener('focusout', (event) => {
+      if (!root.contains(event.relatedTarget as Node | null)) { held = false; schedule(); }
+    });
+    document.addEventListener('visibilitychange', schedule);
+    reducedMotion.addEventListener('change', () => { if (reducedMotion.matches) { playing = false; render(); schedule(); } });
+
+    // A horizontal swipe moves one project, like the arrow buttons.
+    let startX: number | undefined;
+    list.addEventListener('touchstart', (event) => { startX = event.touches[0].clientX; }, { passive: true });
+    list.addEventListener('touchend', (event) => {
+      if (startX === undefined) return;
+      const dx = event.changedTouches[0].clientX - startX;
+      startX = undefined;
+      if (Math.abs(dx) > 48) choose(index + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Keep the current slide aligned when the layout width changes.
+    new ResizeObserver(() => list.scrollTo({ left: offset() })).observe(list);
+
+    list.classList.add('is-enhanced');
+    controls.hidden = false;
+    show(0, false);
+    schedule();
+  }
+</script>

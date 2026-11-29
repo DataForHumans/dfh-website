@@ -6,6 +6,7 @@ type: project
 tags: [volunteers, case-study, nonprofit-retail]
 summary: "Crowded Closet's volunteer records showed that volunteers 60 and older provide much of the shop's steady, long-term service, and the team changed how it recruits."
 service: records-integration
+exhibit: volunteer-age
 ---
 
 Crowded Closet is a nonprofit thrift shop in Iowa City, Iowa. Hundreds of volunteers sort donations, hang clothes, test electronics, and run the registers, and the shop's profits go to Mennonite Central Committee's relief work and to local community agencies. The shop has been part of Iowa City since 1978, and it runs on people who give their time.
@@ -27,6 +28,8 @@ From there we analyzed the records and built charts for the team to react to: wh
 ## What changed
 
 The finding that mattered most was about age. The charts showed that volunteers 60 and older provide a large share of the shop's consistent, long-term service. Younger volunteers, especially students, contribute energy and speed over shorter stretches. The team had always valued both groups. The analysis gave them a way to weigh the two when time was tight.
+
+<div data-note-exhibit></div>
 
 It changed decisions within months. Invited to staff a table at a large university event, the volunteer office declined. The event would have taken a staff member out of the shop for half a day, and students tend to find the shop on their own. Instead, Eva spoke at a nearby senior living community. By the fall, the community had launched a monthly volunteer pilot with nine volunteer slots, and a group of residents arrived for their first two-hour shift. She also spoke to a local Lions Club, and a colleague has scheduled visits through the winter with church groups and women's sewing circles.
 
