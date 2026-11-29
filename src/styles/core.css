@@ -138,17 +138,25 @@
 
 .capability-section {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-5);
 }
 
-.capability-list li,
+.capability-list li {
+  padding-block: var(--space-4);
+}
+
+.capability-list li:has(> a:last-child) {
+  padding-bottom: var(--space-3);
+}
+
 .product-list li {
   padding-block: var(--space-3);
 }
 
+/* The link's 44px touch target already adds space above its text. */
 .capability-list p {
   max-width: 62ch;
-  margin-bottom: var(--space-2);
+  margin-bottom: 0;
 }
 
 .capability-list a {
@@ -161,20 +169,19 @@
   margin-bottom: var(--space-2);
 }
 
-.product-list__image {
+.product-list__media {
   margin: 0 0 var(--space-3);
 }
 
-.product-list__image img {
+.product-list__media video {
   display: block;
   width: 100%;
   height: auto;
-  aspect-ratio: 16 / 10;
-  object-fit: cover;
+  background: var(--cream);
   border: 1px solid var(--rule);
 }
 
-.product-list__image figcaption {
+.product-list__media figcaption {
   margin-top: var(--space-1);
   color: var(--sage-text);
   font-size: 0.8125rem;
