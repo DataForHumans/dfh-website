@@ -1,10 +1,21 @@
+# Look-alike domains forward to the primary domain. These rules come first
+# and are forced ("!") on purpose: they match only requests to those hosts,
+# so they must apply even where a file exists at the same path.
+https://datafourhumans.com/*        https://data-for-humans.com/:splat  301!
+https://www.datafourhumans.com/*    https://data-for-humans.com/:splat  301!
+https://data-four-humans.com/*      https://data-for-humans.com/:splat  301!
+https://www.data-four-humans.com/*  https://data-for-humans.com/:splat  301!
+https://data-4-humans.com/*         https://data-for-humans.com/:splat  301!
+https://www.data-4-humans.com/*     https://data-for-humans.com/:splat  301!
+
 # Netlify redirects for data-for-humans.com
 #
 # Every URL in the Nov 25, 2026 WordPress export lands somewhere: a 301 to its
 # new home, or a 410 for files removed on purpose. Netlify uses the first rule
-# that matches, and none of these rules is forced (no "!"), so a real file or
-# page in the build always wins over a rule. `npm run check:redirects` fails
-# the build if any built page or asset matches a rule here.
+# that matches. Apart from the look-alike domain rules above, no rule is
+# forced (no "!"), so a real file or page in the build always wins over a
+# rule. `npm run check:redirects` fails the build if any built page or asset
+# matches a rule here.
 #
 # When you rename or remove a page or note, add a 301 for its old URL.
 
