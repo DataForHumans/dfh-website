@@ -71,6 +71,13 @@
   max-width: 62ch;
 }
 
+.strategy-sessions__fee {
+  color: var(--sage-deep);
+  font-weight: 700;
+}
+
+.strategy-sessions > .actions { max-width: none; }
+
 .strategy-steps { margin-block: var(--space-4); }
 .strategy-steps h3 { margin-top: var(--space-2); }
 .strategy-steps p { margin-bottom: 0; }

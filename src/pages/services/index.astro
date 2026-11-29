@@ -32,7 +32,7 @@ const offerings = {
     link: undefined,
   },
   'ai-policy-training': {
-    text: 'Find where AI can help your organization. We identify practical opportunities, develop responsible AI policies, train your team, and help set up tools that reduce unnecessary work while protecting sensitive information and preserving human judgment.',
+    text: 'Find where AI can genuinely help your organization. We identify practical opportunities, develop responsible AI policies, train your team, and help implement tools that reduce unnecessary work while protecting sensitive information and preserving human judgment. We work with staff to prioritize changes, from improving a workflow to automating a repetitive step.',
     link: { href: '/events/', label: 'See talks and events' },
   },
   'data-leadership': {
@@ -62,22 +62,26 @@ const offerings = {
   <section class="editorial-frame core-section strategy-sessions" id={sessions.anchor} aria-labelledby="h-strategy-sessions">
     <h2 id="h-strategy-sessions">{sessions.name}</h2>
     <p class="lede">{sessions.summary}</p>
+    <p class="strategy-sessions__fee">$500 flat fee <span aria-hidden="true">·</span> Two 60-minute sessions</p>
     <ol class="core-columns strategy-steps" role="list">
       <li>
         <h3>Session 1. Brainstorm</h3>
-        <p>In 60 minutes, we talk about your mission, challenges, tools, information systems and ideas. Together, we explore where data, research or AI might help.</p>
+        <p>We talk about your mission, current challenges, tools and information. Together, we explore where data, research or AI might help.</p>
       </li>
       <li>
         <h3>Between sessions</h3>
-        <p>We organize the opportunities we discussed and consider practical ways your team could pursue them.</p>
+        <p>We organize what we’ve learned and consider practical ways your team could pursue the opportunities we discussed.</p>
       </li>
       <li>
         <h3>Session 2. Debrief</h3>
-        <p>In 60 minutes, we review the most promising opportunities, discuss what’s realistic, and identify practical next steps.</p>
+        <p>We review the most promising opportunities, discuss what’s realistic, and identify practical next steps.</p>
       </li>
     </ol>
-    <p>When we agree on scope, we can discuss a brief written summary of the opportunities and suggested next steps. There’s no obligation to book additional services.</p>
-    <Button href="/contact/">Ask about Strategy Sessions</Button>
+    <p>We can discuss a brief written summary of opportunities and suggested next steps when we agree on scope. There’s no obligation to book additional services.</p>
+    <p class="actions">
+      <Button href="/contact/">Ask about Strategy Sessions</Button>
+      <Button href={BOOKING_URL}>Book a free 30-minute call</Button>
+    </p>
   </section>
 
   <section class="editorial-frame core-section roadmap" id={assessment.anchor} aria-labelledby="h-connection-map">

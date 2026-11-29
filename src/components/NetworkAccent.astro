@@ -13,6 +13,10 @@ const wide = variant === 'connected' || variant === 'arc';
     {variant === 'connected' ? (
       <>
         <path class="edges edges--wide" d="M52 254Q112 300 180 227T319 186Q392 225 474 170T695 110M180 227Q166 170 111 144M319 186Q328 123 383 111T492 113Q590 89 702 18M474 170Q530 236 582 260T703 254M582 260C626 316 561 348 603 398S671 425 716 447M603 398Q659 387 702 349M582 260Q644 280 705 215M474 170Q507 126 563 138T698 136" />
+        <g class="intermediate-branch">
+          <path class="edges edges--wide" d="M383 111Q377 73 413 50T458 6" />
+          <circle cx="413" cy="50" r="6" class="ring" />
+        </g>
         <circle cx="52" cy="254" r="5" class="ring" />
         <circle cx="111" cy="144" r="7" class="blue" />
         <circle cx="180" cy="227" r="10" class="sage" />
@@ -129,6 +133,11 @@ const wide = variant === 'connected' || variant === 'arc';
   .ochre { fill: var(--ochre); }
   .blue { fill: var(--diagram-blue); }
   .ring { fill: var(--cream); stroke: var(--network-line); stroke-width: 1.75; }
+  .intermediate-branch { display: none; }
+
+  @media (55rem <= width < 75rem) {
+    .intermediate-branch { display: inline; }
+  }
 
   .network-accent--services-intro,
   .network-accent--roadmap,
