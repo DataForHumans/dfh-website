@@ -1,0 +1,32 @@
+---
+import { Image } from 'astro:assets';
+import PublicDashboard from './PublicDashboard.astro';
+import VolunteerAgeChart from './VolunteerAgeChart.astro';
+import { workFeatures } from '../data/work';
+import type { Work } from '../lib/content';
+
+interface Props {
+  entry: Work;
+  preview?: boolean;
+  analysisHref?: string;
+}
+
+const { entry, preview = false, analysisHref } = Astro.props;
+const feature = workFeatures[entry.id];
+const { exhibit, exhibitAlt, exhibitCaption } = entry.data;
+---
+
+{feature?.exhibit === 'dashboard' && <PublicDashboard preview={preview} />}
+{feature?.exhibit === 'volunteer-age' && <VolunteerAgeChart preview={preview} analysisHref={analysisHref} />}
+{!feature && exhibit && exhibitAlt && exhibitCaption && (
+  <figure>
+    <Image src={exhibit} alt={exhibitAlt} width={preview ? 800 : 1100} format="webp" />
+    <figcaption>{exhibitCaption}</figcaption>
+  </figure>
+)}
+
+<style>
+  figure { margin: 0; }
+  img { display: block; width: 100%; height: auto; border: 1px solid var(--rule); }
+  figcaption { margin-top: 0.45rem; font-size: 0.9rem; line-height: 1.4; }
+</style>

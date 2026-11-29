@@ -2,31 +2,20 @@
 import Base from '../layouts/Base.astro';
 import NetworkAccent from '../components/NetworkAccent.astro';
 import Button from '../components/Button.astro';
-import PublicDashboard from '../components/PublicDashboard.astro';
-import VolunteerAgeChart from '../components/VolunteerAgeChart.astro';
+import WorkEvidence from '../components/WorkEvidence.astro';
 import WorkCarousel from '../components/WorkCarousel.astro';
 import { BOOKING_URL, ENGAGEMENTS, SERVICE_DESCRIPTION, SITE_NAME } from '../data/site';
+import { workFeatures } from '../data/work';
 import { getUpcomingEvents, getWork, outcomeOf, workAnchor, workLink } from '../lib/content';
 import { formatDate, isoDate } from '../lib/dates';
 
 const heroIntro = 'We help you bring information together, make better decisions, and devote more of your resources to the work that matters.';
 const [nextEvent] = await getUpcomingEvents();
 
-const projectCopy: Record<string, { headline: string; summary: string }> = {
-  'any-path-home': {
-    headline: 'A shared view of homelessness',
-    summary: 'The public dashboard helps Any Path Home, its partners, and the wider community see their shared progress toward a future in which homelessness is rare and brief. It keeps individual records private.',
-  },
-  'crowded-closet': {
-    headline: 'Volunteer records sharpen recruitment',
-    summary: 'The analysis helped the shop focus recruiting on older volunteers, who provided much of its steady service.',
-  },
-};
-
 const projects = await Promise.all(
   (await getWork(true)).map(async (entry) => ({
     entry,
-    copy: projectCopy[entry.id],
+    copy: workFeatures[entry.id],
     link: await workLink(entry),
   })),
 );
@@ -69,9 +58,9 @@ const figures = [
     <WorkCarousel>
       {projects.map(({ entry, copy, link }) => (
         <li class="selected-work__item">
-          {(entry.id === 'any-path-home' || entry.id === 'crowded-closet') && (
+          {(copy || entry.data.exhibit) && (
             <div class="selected-work__visual">
-              {entry.id === 'any-path-home' ? <PublicDashboard preview /> : <VolunteerAgeChart preview analysisHref={link} />}
+              <WorkEvidence entry={entry} preview analysisHref={link} />
             </div>
           )}
           <div class="selected-work__copy">

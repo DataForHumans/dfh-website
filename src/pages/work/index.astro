@@ -1,22 +1,17 @@
 ---
 import Button from '../../components/Button.astro';
-import PublicDashboard from '../../components/PublicDashboard.astro';
-import VolunteerAgeChart from '../../components/VolunteerAgeChart.astro';
+import WorkEvidence from '../../components/WorkEvidence.astro';
 import { render } from 'astro:content';
 import NetworkAccent from '../../components/NetworkAccent.astro';
 import Base from '../../layouts/Base.astro';
+import { workFeatures } from '../../data/work';
 import { getWork, workAnchor, workLink } from '../../lib/content';
 import '../../styles/core.css';
-
-const headlines: Record<string, string> = {
-  'any-path-home': 'A shared view of homelessness',
-  'crowded-closet': 'Volunteer records sharpen recruitment',
-};
 
 const entries = await Promise.all(
   (await getWork()).map(async (entry) => ({
     entry,
-    headline: headlines[entry.id],
+    feature: workFeatures[entry.id],
     Content: (await render(entry)).Content,
     link: await workLink(entry),
   })),
@@ -42,18 +37,17 @@ const entries = await Promise.all(
     </nav>
   </header>
 
-  {entries.map(({ entry, headline, Content, link }) => (
-    <section class:list={['editorial-frame core-section case-study', { 'case-study--alternate': entry.id === 'crowded-closet' }]} id={workAnchor(entry)} aria-labelledby={`h-${entry.id}`}>
+  {entries.map(({ entry, feature, Content, link }, index) => (
+    <section class:list={['editorial-frame core-section case-study', { 'case-study--alternate': index % 2 === 1 }]} id={workAnchor(entry)} aria-labelledby={`h-${entry.id}`}>
       <div class="case-study__header">
         <p class="entry__meta">{entry.data.service + ' · ' + entry.data.sector}</p>
-        <h2 id={`h-${entry.id}`}>{headline ?? entry.data.title}</h2>
-        {headline && <p class="case-study__client">{entry.data.title}</p>}
+        <h2 id={`h-${entry.id}`}>{feature?.headline ?? entry.data.title}</h2>
+        {feature && <p class="case-study__client">{entry.data.title}</p>}
       </div>
       <div class="case-study__body">
-        {headline && (
+        {(feature || entry.data.exhibit) && (
           <div class="case-study__evidence">
-            {entry.id === 'any-path-home' && <PublicDashboard />}
-            {entry.id === 'crowded-closet' && <VolunteerAgeChart analysisHref={link} />}
+            <WorkEvidence entry={entry} analysisHref={link} />
           </div>
         )}
         <div class="case-study__story">

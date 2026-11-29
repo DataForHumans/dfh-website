@@ -102,6 +102,9 @@ const work = defineCollection({
         quoteSource: z.string().optional(),
         logo: image().optional(),
         logoAlt: z.string().optional(),
+        exhibit: image().optional(),
+        exhibitAlt: z.string().trim().min(1).optional(),
+        exhibitCaption: z.string().trim().min(1).optional(),
       })
       .refine((w) => w.anonymized || w.client, {
         message: 'Set client, or set anonymized: true',
@@ -118,6 +121,10 @@ const work = defineCollection({
       .refine((w) => !w.link || w.linkLabel, {
         message: 'linkLabel is required when link is set',
         path: ['linkLabel'],
+      })
+      .refine((w) => !w.exhibit || (w.exhibitAlt && w.exhibitCaption), {
+        message: 'exhibitAlt and exhibitCaption are required when exhibit is set',
+        path: ['exhibit'],
       }),
 });
 
