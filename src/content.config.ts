@@ -57,6 +57,8 @@ const notes = defineCollection({
         url: z.url().optional(),
         image: image().optional(),
         imageAlt: z.string().optional(),
+        /** A built-in exhibit, placed where the body has <div data-note-exhibit></div>. */
+        exhibit: z.enum(['volunteer-age']).optional(),
       })
       .refine((n) => !n.image || (n.imageAlt && n.imageAlt.trim().length > 0), {
         message: 'imageAlt is required when image is set',

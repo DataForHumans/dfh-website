@@ -9,17 +9,16 @@ const { preview = false, analysisHref } = Astro.props;
       <li>Number of volunteers</li>
       <li>Hours served</li>
     </ul>
-    <svg viewBox="0 0 500 218" role="img" aria-label="Illustrative relative concentration by age. The number of volunteers peaks at younger and older ages. Hours served has a much smaller younger peak and a stronger concentration at older ages.">
+    <svg viewBox="0 0 500 218" role="img" aria-label="Illustrative comparison by age. The number of volunteers peaks at younger and older ages. Hours served has a much smaller younger peak and a stronger concentration at older ages.">
       <g fill="none" stroke="var(--rule)" stroke-opacity=".45">
         <path d="M56 41h418M56 80h418M56 119h418"/>
         <path d="M56 27v131h418" stroke="var(--sage-text)" stroke-opacity="1"/>
       </g>
       <path d="M57 153C79 149 87 52 112 47S157 129 198 142 269 136 303 102 346 59 377 64 427 141 473 153" fill="none" stroke="var(--ochre-text)" stroke-width="2.8" stroke-linecap="round" stroke-dasharray="0.4 6"/>
       <path d="M57 154C80 154 97 125 116 124S155 143 193 149 268 149 304 113 350 30 380 38 426 135 473 153" fill="none" stroke="var(--sage-deep)" stroke-width="2.65" stroke-linecap="round"/>
-      <text x="183" y="41" fill="var(--sage-deep)" font-family="var(--font-body)" font-size="18">Shift by hours</text>
-      <path d="M299 42q24-19 61-17m-11-6 11 6-12 6" fill="none" stroke="var(--sage-deep)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
+      <text x="338" y="22" text-anchor="end" fill="var(--sage-deep)" font-family="var(--font-body)" font-size="17">Hours served peak after age 60</text>
+      <path d="M344 16q24-3 32 15m-8-3 8 3 3-8" fill="none" stroke="var(--sage-deep)" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"/>
       <g fill="var(--ink)" font-family="var(--font-body)" font-size="19">
-        <text x="56" y="20">Relative concentration</text>
         <text x="110" y="182" text-anchor="middle">20</text>
         <text x="222" y="182" text-anchor="middle">40</text>
         <text x="334" y="182" text-anchor="middle">60</text>
@@ -31,7 +30,7 @@ const { preview = false, analysisHref } = Astro.props;
   <figcaption>
     {preview
       ? 'Illustrative comparison of volunteer counts and hours served by age.'
-      : 'Illustrative reconstruction of volunteer counts and hours served by age. The curves are approximate. The source chart is labeled “hours in 2026,” with its weighting method unverified.'}
+      : 'Illustrative comparison of volunteer counts and hours served by age, based on hours served in 2026. The curves are approximate.'}
   </figcaption>
   {analysisHref && <a class="age-chart__analysis" href={analysisHref}>Read the full analysis</a>}
 </figure>

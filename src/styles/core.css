@@ -161,6 +161,26 @@
   margin-bottom: var(--space-2);
 }
 
+.product-list__image {
+  margin: 0 0 var(--space-3);
+}
+
+.product-list__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border: 1px solid var(--rule);
+}
+
+.product-list__image figcaption {
+  margin-top: var(--space-1);
+  color: var(--sage-text);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 @media (min-width: 48rem) {
   .core-columns {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -187,6 +207,17 @@
 
 .case-study {
   border-top: 1px solid var(--rule);
+}
+
+/* No rule between a page's header and the first section below it
+   (Services, Work, Notes and Events). */
+.core-intro + .core-section,
+.core-intro + .events-page > :first-child {
+  border-top: 0;
+}
+
+.core-intro + .notes-index .notes-index__tools {
+  border-top: 0;
 }
 
 .case-study__header {
@@ -351,34 +382,14 @@
   padding-top: var(--space-2);
 }
 
-.about-method h3,
-.about-roots h3 {
-  margin: 0 0 var(--space-2);
+.about-method h3 {
+  margin: 0 0 var(--space-1);
+  font-size: clamp(1.2rem, 1.1rem + 0.4vw, 1.4rem);
 }
 
-.about-method p,
-.about-roots > div > :last-child {
+.about-method li p {
   margin-bottom: 0;
-}
-
-.about-roots {
-  display: grid;
-  gap: var(--space-4) var(--editorial-gap);
-}
-
-.about-roots p {
-  max-width: 55ch;
-}
-
-.about-news {
-  margin: var(--space-2) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about-news li {
-  padding-block: var(--space-2);
-  border-top: 1px solid var(--rule);
+  font-size: var(--text-small);
 }
 
 @media (max-width: 37.99rem) {
@@ -413,11 +424,6 @@
   }
 }
 
-@media (min-width: 48rem) {
-  .about-roots {
-    grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
-  }
-}
 
 @media (min-width: 64rem) {
   .portrait-grid {
@@ -434,10 +440,6 @@
   margin-top: var(--space-4);
 }
 
-.services-intro__audience {
-  max-width: 55ch;
-  margin: var(--space-3) 0 0;
-}
 
 @media (min-width: 48rem) {
   .services-intro .core-index ul {
@@ -480,58 +482,95 @@
   }
 }
 
-/* The manifesto uses the approved text in BRAND-MANIFESTO.md. */
+/* "Our vision": the approved text in BRAND-MANIFESTO.md, set as a compact
+   two-column statement. Title on the left, the full text on the right. */
 .manifesto { position: relative; }
 
 .manifesto .editorial-frame {
   position: relative;
   z-index: 1;
-  padding-block: clamp(2.6rem, 6.3vw, 6rem);
+  padding-block: clamp(2.4rem, 5vw, 4.5rem);
 }
 
-.manifesto__text { max-width: 42rem; }
+.manifesto__grid {
+  display: grid;
+  gap: var(--space-4) var(--editorial-gap);
+}
 
-.manifesto h1 {
-  margin: 0 0 clamp(1.3rem, 2.5vw, 2.4rem);
-  font-size: clamp(2.1rem, 8.1vw, 6.2rem);
+.manifesto__label {
+  margin: 0 0 var(--space-3);
+  color: var(--sage-text);
+  font: 400 var(--text-meta) / 1.5 var(--font-body);
+}
+
+.manifesto h2 {
+  margin: 0;
+  font-size: clamp(2.4rem, 1.6rem + 3.4vw, 4.6rem);
   line-height: 0.98;
-  letter-spacing: -0.045em;
+  letter-spacing: -0.04em;
 }
+
+.manifesto__text { max-width: 40rem; }
 
 .manifesto__text p {
-  margin: 0 0 clamp(1.15rem, 2.2vw, 1.85rem);
-  font-size: clamp(1.125rem, 1rem + 0.38vw, 1.35rem);
-  line-height: 1.58;
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-small);
+  line-height: 1.6;
 }
 
 .manifesto__text p:first-of-type,
 .manifesto__text p:nth-of-type(4) {
   font-family: var(--font-display);
-  font-size: clamp(1.35rem, 1rem + 1.35vw, 2.05rem);
+  font-size: clamp(1.25rem, 1.05rem + 0.7vw, 1.6rem);
   line-height: 1.25;
 }
 
 .manifesto__text p:nth-of-type(4) {
-  padding-inline-start: clamp(0.8rem, 2vw, 1.35rem);
+  padding-inline-start: clamp(0.8rem, 2vw, 1.2rem);
   border-inline-start: 2px solid var(--ochre);
   color: var(--sage-deep);
 }
 
 .manifesto__text .manifesto__signature {
-  margin: clamp(1.5rem, 3vw, 2.6rem) 0 0;
-  padding-top: 1.2rem;
+  margin: var(--space-4) 0 0;
+  padding-top: var(--space-3);
   border-top: 1px solid var(--rule);
-  font: 400 clamp(1.4rem, 1rem + 1.5vw, 2.15rem) / 1.15 var(--font-display);
-}
-
-.about-context { background: var(--sage-wash); }
-
-.about-context p {
-  margin-block: 0;
-  padding-block: clamp(1.3rem, 3vw, 2.6rem);
-  padding-inline-end: max(0px, (100% - 48rem) / 2);
+  font: 400 clamp(1.25rem, 1rem + 0.8vw, 1.6rem) / 1.15 var(--font-display);
 }
 
 @media (min-width: 62rem) {
-  .manifesto__text { max-width: min(58%, 42rem); }
+  .manifesto__grid { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
+  .manifesto__lead { position: sticky; top: var(--space-5); align-self: start; }
+  .manifesto .network-accent--manifesto {
+    inset-block: auto -1.5rem;
+    inset-inline: 0 auto;
+    width: min(32vw, 26rem);
+    /* Mirrored so the open ends of the branches run off the left edge. */
+    transform: scaleX(-1);
+    opacity: 0.8;
+  }
+}
+
+/* How we work joins the founding story with the working principles. */
+.about-method {
+  display: grid;
+  gap: var(--space-4) var(--editorial-gap);
+}
+
+.about-method__lead h2 { margin-bottom: var(--space-2); }
+.about-method__lead p { max-width: 46ch; margin: 0; }
+
+.about-team__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2) var(--space-4);
+  margin-bottom: var(--space-4);
+}
+
+.about-team__heading h2 { margin: 0; }
+
+@media (min-width: 62rem) {
+  .about-method { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); }
 }

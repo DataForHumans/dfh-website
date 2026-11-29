@@ -1,37 +1,55 @@
 import { expect, test } from '@playwright/test';
 
-test('the portfolio shows two projects at desktop widths and one at phone widths', async ({ page, isMobile }) => {
+test('the portfolio shows one project at a time with reader controls', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const track = page.getByRole('list', { name: 'Featured projects' });
   const cards = track.locator(':scope > li');
-  await expect(cards).toHaveCount(2);
+  await expect(cards).toHaveCount(4);
   const bounds = (await track.boundingBox())!;
   const second = (await cards.nth(1).boundingBox())!;
-  const secondFits = second.x + second.width <= bounds.x + bounds.width + 1;
-  expect(secondFits).toBe(!isMobile);
+  expect(second.x).toBeGreaterThanOrEqual(bounds.x + bounds.width - 1);
 
+  const toggle = page.getByRole('button', { name: /automatic rotation/ });
   const next = page.getByRole('button', { name: 'Next project' });
-  if (!isMobile) {
-    await expect(next).toBeHidden();
-    return;
-  }
-
   const previous = page.getByRole('button', { name: 'Previous project' });
-  await expect(previous).toHaveAttribute('aria-disabled', 'true');
-  await expect(next).toHaveAttribute('aria-disabled', 'false');
+  // Reduced motion starts paused.
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await expect(toggle).toContainText('Play');
+  await expect(cards.nth(1)).toHaveAttribute('inert', '');
+
   await next.focus();
   await page.keyboard.press('Enter');
-  await expect(next).toHaveAttribute('aria-disabled', 'true');
+  await expect(cards.nth(1)).not.toHaveAttribute('inert', '');
+  await expect(cards.nth(0)).toHaveAttribute('inert', '');
   await expect(next).toBeFocused();
-  await expect(previous).toHaveAttribute('aria-disabled', 'false');
-  await previous.tap();
-  await expect(previous).toHaveAttribute('aria-disabled', 'true');
-  await expect(next).toHaveAttribute('aria-disabled', 'false');
+  // Wraps around in both directions.
+  await previous.click();
+  await previous.click();
+  await expect(cards.nth(3)).not.toHaveAttribute('inert', '');
+  await next.click();
+  await expect(cards.nth(0)).not.toHaveAttribute('inert', '');
 });
 
-test('phone readers can reach both projects without JavaScript', async ({ browser, baseURL, isMobile }) => {
-  test.skip(!isMobile, 'Both projects already fit side by side at desktop widths');
-  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+test('the portfolio rotates on its own until the reader pauses it', async ({ page }) => {
+  await page.clock.install();
+  await page.emulateMedia({ reducedMotion: 'no-preference' });
+  await page.goto('/');
+  const cards = page.getByRole('list', { name: 'Featured projects' }).locator(':scope > li');
+  const toggle = page.getByRole('button', { name: /automatic rotation/ });
+  await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(8500);
+  await expect(cards.nth(1)).not.toHaveAttribute('inert', '');
+  await toggle.click();
+  await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+  await page.mouse.move(0, 0);
+  await page.clock.runFor(20000);
+  await expect(cards.nth(1)).not.toHaveAttribute('inert', '');
+});
+
+test('readers can reach both projects without JavaScript', async ({ browser, baseURL, isMobile }) => {
+  const context = await browser.newContext({ baseURL, javaScriptEnabled: false, ...(isMobile ? { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true } : {}) });
   try {
     const page = await context.newPage();
     await page.goto('/');
@@ -49,6 +67,7 @@ test('phone readers can reach both projects without JavaScript', async ({ browse
 
 test('Home and Work use the authorized Crowded Closet labels', async ({ page }) => {
   await page.goto('/');
+  await page.getByRole('button', { name: 'Next project' }).click();
   const card = page.getByRole('list', { name: 'Featured projects' }).locator(':scope > li').nth(1);
   await expect(card.getByRole('link', { name: 'How volunteer data informed recruitment' })).toHaveAttribute('href', '/work/#crowded-closet');
   await expect(card.getByText('Crowded Closet, Iowa City, IA', { exact: true })).toBeAttached();
@@ -69,7 +88,9 @@ test('Home links each engagement path to its corresponding Services section', as
     await expect(page.getByRole('link', { name: label })).toHaveAttribute('href', `/services/#${anchor}`);
   }
   await page.goto('/services/');
-  for (const [, anchor, heading] of paths) {
-    await expect(page.locator(`#${anchor}`).getByRole('heading', { name: heading, exact: true })).toBeVisible();
+  for (const [label, anchor, name] of paths) {
+    const section = page.locator(`#${anchor}`);
+    await expect(section.getByRole('heading', { level: 2, name: label, exact: true })).toBeVisible();
+    await expect(section.getByText(name, { exact: true })).toBeVisible();
   }
 });

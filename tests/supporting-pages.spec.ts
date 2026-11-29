@@ -12,7 +12,10 @@ test('Events is a primary destination and Home links directly to the hosting inv
   await expect(page).toHaveURL(/\/events\/#host-a-talk$/);
   await expect(nav.getByRole('link', { name: 'Events' })).toHaveAttribute('aria-current', 'page');
   await expect(page.getByRole('heading', { name: 'Upcoming events' })).toBeVisible();
-  await expect(page.getByRole('heading', { name: 'Host a talk or workshop' })).toBeVisible();
+  const host = page.getByRole('complementary', { name: 'Host a talk or workshop' });
+  await expect(host).toBeVisible();
+  expect((await host.boundingBox())!.y).toBeLessThan((await page.getByRole('heading', { name: 'Upcoming events' }).boundingBox())!.y);
+  await expect(page.getByRole('heading', { name: 'Past events' })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Get in touch about hosting a talk or workshop' })).toHaveAttribute('href', '/contact/');
 });
 
@@ -25,11 +28,12 @@ test('Notes keeps the category route and RSS without a filter strip', async ({ p
   await expect(page.getByRole('link', { name: 'All notes' })).toHaveAttribute('href', '/notes/');
 });
 
-test('About renders the complete approved manifesto at its existing anchor', async ({ page }) => {
+test('About renders the complete approved manifesto as Our vision at its existing anchor', async ({ page }) => {
   const [title, ...paragraphs] = readFileSync('BRAND-MANIFESTO.md', 'utf8').trim().split('\n\n');
   expect(paragraphs[1]).toBe('The world is not a collection of isolated people, problems, or pieces of information, but a fabric of relationships. Between people and their communities. Between organizations and the missions they share. Between data points, perspectives, and lived experiences.');
   await page.goto('/about/#manifesto');
   const manifesto = page.locator('#manifesto');
-  await expect(manifesto.getByRole('heading', { level: 1 })).toHaveText(title.slice(2));
+  await expect(manifesto.getByRole('heading', { level: 1 })).toHaveText('Our vision');
+  await expect(manifesto.getByRole('heading', { level: 2 })).toHaveText(title.slice(2));
   await expect(manifesto.locator('.manifesto__text p')).toHaveText(paragraphs.map(p => p.replace(/\*\*/g, '')));
 });

@@ -42,7 +42,8 @@ test('Home links to the canonical offering and the old fragment still reaches it
   const link = page.getByRole('link', { name: 'Develop a strategy' });
   await expect(link).toHaveAttribute('href', '/services/#connection-map');
   await page.goto('/services/#data-roadmap');
-  await expect(page.locator('#connection-map h2').first()).toHaveText('Data Strategy Assessment');
+  await expect(page.locator('#connection-map h2').first()).toHaveText('Develop a strategy');
+  await expect(page.locator('#connection-map .eyebrow').first()).toHaveText('Data Strategy Assessment');
   await expect(page.locator('#data-roadmap')).toHaveCount(1);
   const offset = await page.locator('#data-roadmap').evaluate(node =>
     node.getBoundingClientRect().top - node.closest('section')!.getBoundingClientRect().top);

@@ -12,18 +12,21 @@ export const ENGAGEMENTS = {
     label: 'Explore the possibilities',
     name: 'Data & AI Strategy Sessions',
     summary: 'Two focused conversations to explore your challenges, identify opportunities, and find a practical place to begin.',
+    brief: 'Two sessions, $500 flat fee',
   },
   assessment: {
     anchor: CONNECTION_MAP.anchor,
     label: 'Develop a strategy',
     name: 'Data Strategy Assessment',
     summary: 'In four weeks, see where your systems create extra work and get a plan for what to fix first.',
+    brief: 'Four weeks, fixed fee and scope',
   },
   projects: {
     anchor: 'project-consulting',
     label: 'Get something done',
     name: 'Project-based and ongoing consulting',
     summary: 'Bring us a specific project to research, analyze, build or improve, or ask about ongoing support.',
+    brief: 'A defined project or ongoing support',
   },
 } as const;
 

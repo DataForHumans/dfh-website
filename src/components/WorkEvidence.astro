@@ -18,7 +18,7 @@ const { exhibit, exhibitAlt, exhibitCaption } = entry.data;
 
 {feature?.exhibit === 'dashboard' && <PublicDashboard preview={preview} />}
 {feature?.exhibit === 'volunteer-age' && <VolunteerAgeChart preview={preview} analysisHref={analysisHref} />}
-{!feature && exhibit && exhibitAlt && exhibitCaption && (
+{!feature?.exhibit && exhibit && exhibitAlt && exhibitCaption && (
   <figure>
     <Image src={exhibit} alt={exhibitAlt} width={preview ? 800 : 1100} format="webp" />
     <figcaption>{exhibitCaption}</figcaption>

@@ -21,7 +21,7 @@ const projects = await Promise.all(
 );
 
 const figures = [
-  { value: '85+', label: "Organizations' data brought together" },
+  { value: '85+', label: "Organizations' data brought together, including multi-agency coalitions" },
   { value: '30+', label: 'Years of combined experience' },
 ];
 ---
@@ -75,15 +75,19 @@ const figures = [
   </section>
 
   <section class="editorial-frame home-section home-services" aria-labelledby="h-services">
-    <h2 id="h-services">How we can help</h2>
-    <ul class="home-services__paths" role="list">
-      {Object.values(ENGAGEMENTS).map(({ anchor, label, summary }) => (
+    <div class="home-services__lead">
+      <h2 id="h-services">How we can help</h2>
+      <p>Start wherever fits.</p>
+    </div>
+    <ol class="home-services__paths" role="list">
+      {Object.values(ENGAGEMENTS).map(({ anchor, label, brief }) => (
         <li>
+          <span class="home-services__node" aria-hidden="true"></span>
           <h3><a href={`/services/#${anchor}`}>{label} <span aria-hidden="true">↗</span></a></h3>
-          <p>{summary}</p>
+          <p class="mono">{brief}</p>
         </li>
       ))}
-    </ul>
+    </ol>
   </section>
 
   <section class="editorial-frame home-event" aria-labelledby="h-home-events">
@@ -103,17 +107,4 @@ const figures = [
     )}
   </section>
 
-  <section class="home-section home-contact" aria-labelledby="h-closing">
-    <NetworkAccent variant="bridge" placement="feature" />
-    <div class="editorial-frame home-contact__inner">
-      <div>
-        <h2 id="h-closing">Start with a conversation</h2>
-        <p>Let’s talk about your organization and what you want to accomplish. A first call is free and takes 30 minutes.</p>
-      </div>
-      <p class="actions">
-        <Button href={BOOKING_URL} primary>Book a free call</Button>
-        <Button href="/contact/">Send a message</Button>
-      </p>
-    </div>
-  </section>
 </Base>

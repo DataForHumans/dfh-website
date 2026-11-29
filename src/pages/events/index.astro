@@ -15,6 +15,10 @@ const past = await getPastEvents();
   </SupportHeader>
 
   <div class="editorial-frame events-page">
+    <aside class="events-page__host" id="host-a-talk" aria-label="Host a talk or workshop">
+      <p>We also lead private talks and workshops for teams, boards and networks on AI policy, program evaluation and shared data.</p>
+      <Button href="/contact/">Get in touch about hosting a talk or workshop</Button>
+    </aside>
     <section aria-labelledby="h-upcoming">
       <h2 id="h-upcoming">Upcoming events</h2>
       {upcoming.length ? (
@@ -25,13 +29,8 @@ const past = await getPastEvents();
         <p class="events-page__empty">No upcoming events are scheduled.</p>
       )}
     </section>
-    <section class="events-page__host" id="host-a-talk" aria-labelledby="h-host">
-      <h2 id="h-host">Host a talk or workshop</h2>
-      <p>Invite us to lead a private session for your team, board or network. We can talk about writing a responsible AI policy, using program records for evaluation, or helping partners make sense of shared data.</p>
-      <Button href="/contact/">Get in touch about hosting a talk or workshop</Button>
-    </section>
     {past.length > 0 && (
-      <section aria-labelledby="h-past">
+      <section class="events-page__past" aria-labelledby="h-past">
         <h2 id="h-past">Past events</h2>
         <ul class="entry-list" role="list">
           {past.map((event) => <li><EventItem event={event} headingLevel={3} /></li>)}

@@ -189,7 +189,31 @@
   margin-left: 0;
 }
 
-.events-page__host p { max-width: 64ch; }
+.events-page__host {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3) var(--space-5);
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  background: var(--sage-wash);
+}
+
+.events-page__host p { max-width: 52ch; margin: 0; }
+
+.events-page > .events-page__host + section {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* Past events sit below a heavier rule so the archive reads as its own part. */
+.events-page > .events-page__past {
+  margin-top: var(--space-6);
+  border-top: 2px solid var(--ink);
+}
+
+.events-page__past .event { color: color-mix(in srgb, var(--ink) 88%, var(--cream)); }
 
 .events-page__empty,
 .contact-details p {

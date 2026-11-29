@@ -1,6 +1,6 @@
 ---
 title: "Collider profiles Chris Roberts and Data for Humans"
-date: 2026-11-30
+date: 2026-11-09
 author: chris-roberts
 type: news
 tags: [press]
