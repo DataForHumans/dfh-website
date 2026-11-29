@@ -37,7 +37,7 @@ test('phone readers can reach both projects without JavaScript', async ({ browse
     await page.goto('/');
     const track = page.getByRole('list', { name: 'Featured projects' });
     const first = track.getByRole('link', { name: 'A shared view of homelessness' });
-    const second = track.getByRole('link', { name: 'Volunteer records sharpen recruitment' });
+    const second = track.getByRole('link', { name: 'How volunteer data informed recruitment' });
     await first.focus();
     await expect(first).toBeInViewport();
     await second.focus();
@@ -45,6 +45,17 @@ test('phone readers can reach both projects without JavaScript', async ({ browse
   } finally {
     await context.close();
   }
+});
+
+test('Home and Work use the authorized Crowded Closet labels', async ({ page }) => {
+  await page.goto('/');
+  const card = page.getByRole('list', { name: 'Featured projects' }).locator(':scope > li').nth(1);
+  await expect(card.getByRole('link', { name: 'How volunteer data informed recruitment' })).toHaveAttribute('href', '/work/#crowded-closet');
+  await expect(card.getByText('Crowded Closet, Iowa City, IA', { exact: true })).toBeAttached();
+  await page.goto('/work/#crowded-closet');
+  const project = page.locator('#crowded-closet');
+  await expect(project.getByRole('heading', { name: 'How volunteer data informed recruitment' })).toBeVisible();
+  await expect(project.getByText('Crowded Closet, Iowa City, IA', { exact: true })).toBeVisible();
 });
 
 test('Home links each engagement path to its corresponding Services section', async ({ page }) => {
