@@ -1,5 +1,5 @@
 ---
-import { Image } from 'astro:assets';
+import { getImage } from 'astro:assets';
 import NetworkAccent from '../../components/NetworkAccent.astro';
 import Base from '../../layouts/Base.astro';
 import ConnectionMapSample from '../../components/ConnectionMapSample.astro';
@@ -8,12 +8,19 @@ import { SERVICE_SLUGS } from '../../content.config';
 import { BOOKING_URL, CONNECTION_MAP, ENGAGEMENTS, PRODUCTS, SERVICE_NAMES } from '../../data/site';
 import '../../styles/core.css';
 import donorOverlapImage from '../../assets/products/donor-overlap.png';
-import footprintReviewImage from '../../assets/products/footprint-review.png';
+import footprintReviewPoster from '../../assets/products/footprint-review-poster.png';
 import parcelwiseImage from '../../assets/products/parcelwise.jpg';
 
 const { donorOverlap, footprintReview } = PRODUCTS;
 const { sessions, assessment, projects } = ENGAGEMENTS;
 const [, ...capabilities] = SERVICE_SLUGS;
+
+// Explainer videos are self-hosted in public/videos. Posters are optimized at build time.
+const [donorOverlapPoster, footprintPoster, parcelwisePoster] = await Promise.all([
+  getImage({ src: donorOverlapImage, width: 1280, height: 720, fit: 'cover', format: 'webp' }),
+  getImage({ src: footprintReviewPoster, width: 720, format: 'webp' }),
+  getImage({ src: parcelwiseImage, width: 854, height: 480, fit: 'cover', format: 'webp' }),
+]);
 
 const weeks = [
   { title: 'Listen', text: 'We talk with four to six people about your mission, what staff know, and the systems they use.' },
@@ -149,24 +156,30 @@ const offerings = {
     <h2 id="h-products">Products from our practice</h2>
     <ul class="core-columns product-list" role="list">
       <li>
-        <figure class="product-list__image">
-          <Image src={donorOverlapImage} alt="Donor Overlap logo: two overlapping circles with a person at their shared center." width={640} format="webp" />
+        <figure class="product-list__media">
+          <video controls preload="metadata" playsinline width="1280" height="720" style={`aspect-ratio: 1280 / 720`} poster={donorOverlapPoster.src} aria-label="Donor Overlap explainer video">
+            <source src="/videos/donor-overlap.mp4" type="video/mp4" />
+          </video>
         </figure>
         <h3>Donor Overlap</h3>
-        <p>Links donor, volunteer, and event records so you can see who gives time, money, or both.</p>
+        <p>Links donor, volunteer, and event records so you can see who gives time, money, or both. It also finds the foundations and partners already funding work like yours, each checked against dated public records.</p>
         <p>{donorOverlap.live ? <a href={donorOverlap.url}>{donorOverlap.domain}</a> : donorOverlap.domain}</p>
       </li>
       <li>
-        <figure class="product-list__image">
-          <Image src={footprintReviewImage} alt="Footprint Review example: past roles and future directions drawn as lines meeting at one throughline, “translate complexity into action.”" width={800} format="webp" />
+        <figure class="product-list__media">
+          <video controls preload="metadata" playsinline width="720" height="720" style={`aspect-ratio: 720 / 720`} poster={footprintPoster.src} aria-label="Footprint Review explainer video">
+            <source src="/videos/footprint-review.mp4" type="video/mp4" />
+          </video>
         </figure>
         <h3>Footprint Review</h3>
         <p>Gathers what your organization knows and has achieved, from staff interviews and your documents, so you can find it and tell your story.</p>
         <p>{footprintReview.live ? <a href={footprintReview.url}>{footprintReview.name}</a> : footprintReview.name}</p>
       </li>
       <li>
-        <figure class="product-list__image">
-          <Image src={parcelwiseImage} alt="Parcelwise demo map of Rochester, Minnesota, with parcels shaded purple by score and top leads outlined." width={800} format="webp" />
+        <figure class="product-list__media">
+          <video controls preload="metadata" playsinline width="854" height="480" style={`aspect-ratio: 854 / 480`} poster={parcelwisePoster.src} aria-label="Parcelwise explainer video">
+            <source src="/videos/parcelwise.mp4" type="video/mp4" />
+          </video>
           <figcaption>Rochester, MN demo. Imagery © Esri, Maxar, Earthstar Geographics.</figcaption>
         </figure>
         <h3>Parcelwise</h3>
