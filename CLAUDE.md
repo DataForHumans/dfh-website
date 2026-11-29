@@ -183,6 +183,6 @@ The implementation is creatively frozen. `docs/connection-map-animation-v4.html`
 
 ## Redirects
 
-`public/_redirects` maps every old WordPress URL to its new home: 301s for pages, posts and attachment pages, and 410 Gone for the old `/wp-content/uploads/` files. If you rename or remove a page or note, add a 301 for its old URL. Never put new files under `/wp-content/`. No rule is forced (no `!`), so a real file always wins, and `npm run check:redirects` fails if any built page or asset matches a rule.
+`public/_redirects` maps every old WordPress URL to its new home: 301s for pages, posts and attachment pages, and 410 Gone for the old `/wp-content/uploads/` files. If you rename or remove a page or note, add a 301 for its old URL. Never put new files under `/wp-content/`. Apart from the look-alike domain rules at the top, which forward other hosts to data-for-humans.com, no rule is forced (no `!`), so a real file always wins, and `npm run check:redirects` fails if any built page or asset matches a rule.
 
 When the rewritten "Rethinking data transformation" article goes up, point `/2024/01/16/rethinking-data-transformation-a-call-for-agile-data-practices/` at the new note instead of `/notes/`.
