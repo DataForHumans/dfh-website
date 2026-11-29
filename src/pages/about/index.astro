@@ -14,6 +14,22 @@ const team = await getTeam();
 const collider = await getEntry('notes', 'collider-spotlight');
 if (!collider?.data.url) throw new Error('About page needs the collider-spotlight note with a url.');
 const colliderLive = isLive(collider);
+const dashboardCoverage = [
+  {
+    publication: 'KTTC',
+    title: 'New effort to track, end homelessness launches in Olmsted County',
+    url: 'https://www.kttc.com/2026/08/10/new-effort-track-end-homelessness-launches-olmsted-county/',
+    isoDate: '2026-08-10',
+    displayDate: 'Aug 10, 2026',
+  },
+  {
+    publication: 'Post Bulletin',
+    title: 'New public dashboard updates local homelessness numbers',
+    url: 'https://www.postbulletin.com/news/local/new-public-dashboard-updates-local-homelessness-numbers',
+    isoDate: '2026-08-09',
+    displayDate: 'Aug 9, 2026',
+  },
+];
 
 const expertise: Record<string, string> = {
   'chris-roberts': 'Data pipelines and reporting systems',
@@ -97,10 +113,15 @@ const principles = [
     <div>
       <h3 id="h-news">In the news</h3>
       <p>
-        Collider: <a href={collider.data.url}
-          >“Putting Data to Work for Good: How Chris Roberts Is Helping Nonprofits Make a Bigger Impact,”</a
-        > Nov 9, 2026.{colliderLive && <> <a href={`/notes/${collider.id}/`}>Our note</a>.</>}
+        <a href={collider.data.url}>“Putting Data to Work for Good: How Chris Roberts Is Helping Nonprofits Make a Bigger Impact”</a>.
+        Collider, <time datetime="2026-11-09">Nov 9, 2026</time>.{colliderLive && <> <a href={`/notes/${collider.id}/`}>Our note</a>.</>}
       </p>
+      <p>Local coverage of the public dashboard built for Any Path Home:</p>
+      <ul class="about-news" role="list">
+        {dashboardCoverage.map(({ publication, title, url, isoDate, displayDate }) => (
+          <li><a href={url}>{title}</a>. {publication}, <time datetime={isoDate}>{displayDate}</time>.</li>
+        ))}
+      </ul>
     </div>
   </section>
 </Base>
