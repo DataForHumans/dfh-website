@@ -22,7 +22,7 @@ export async function GET(context: APIContext) {
   return rss({
     title: `${SITE_NAME}: Notes`,
     description:
-      'Projects, talks and practical thinking on data and AI for mission-driven work, from the Data for Humans team.',
+      'Projects, talks, and practical thinking on data and AI for mission-driven work, from the Data for Humans team.',
     site: context.site!,
     items,
     xmlns: { dc: 'http://purl.org/dc/elements/1.1/' },
