@@ -97,15 +97,22 @@ const figures = [
     </ul>
   </section>
 
-  {nextEvent && (
-    <aside class="editorial-frame home-event" aria-label="Upcoming event">
-      <div>
+  <section class="editorial-frame home-event" aria-labelledby="h-home-events">
+    <div>
+      <h2 id="h-home-events">Learn with us</h2>
+      <p>Talks and workshops on putting data and AI to work.</p>
+      <p class="home-event__links">
+        <a href="/events/#h-upcoming">View upcoming events</a>
+        <a href="/events/#host-a-talk">Invite us to speak</a>
+      </p>
+    </div>
+    {nextEvent && (
+      <div class="home-event__next">
         <p class="mono">Upcoming event · <time datetime={isoDate(nextEvent.data.date)}>{formatDate(nextEvent.data.date)}</time> · {nextEvent.data.time}</p>
         <p>{nextEvent.data.title}</p>
       </div>
-      <a href="/events/">Event details <span aria-hidden="true">↗</span></a>
-    </aside>
-  )}
+    )}
+  </section>
 
   <section class="home-section home-contact" aria-labelledby="h-closing">
     <NetworkAccent variant="bridge" placement="feature" />

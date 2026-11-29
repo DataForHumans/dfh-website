@@ -17,7 +17,7 @@ import { getNotes, getPerson, type Note } from '../../lib/content';
 import { formatDate, isoDate } from '../../lib/dates';
 import { CONNECTION_MAP, NOTE_TYPES, SERVICE_NAMES, type NoteType } from '../../data/site';
 
-type Props = { kind: 'note'; note: Note } | { kind: 'type'; type: NoteType; notes: Note[]; types: NoteType[] };
+type Props = { kind: 'note'; note: Note } | { kind: 'type'; type: NoteType; notes: Note[] };
 
 export const getStaticPaths = (async () => {
   const notes = await getNotes();
@@ -35,7 +35,7 @@ export const getStaticPaths = (async () => {
     ...notes.map((note) => ({ params: { slug: note.id }, props: { kind: 'note' as const, note } })),
     ...types.map((type) => ({
       params: { slug: type },
-      props: { kind: 'type' as const, type, notes: notes.filter((n) => n.data.type === type), types },
+      props: { kind: 'type' as const, type, notes: notes.filter((n) => n.data.type === type) },
     })),
   ];
 }) satisfies GetStaticPaths;
@@ -59,7 +59,7 @@ if (props.kind === 'note') {
       title={`Notes: ${NOTE_TYPES[props.type].plural}`}
       description={`${NOTE_TYPES[props.type].plural} from the Data for Humans team.`}
     >
-      <NotesIndex title={NOTE_TYPES[props.type].plural} notes={props.notes} types={props.types} current={props.type} />
+      <NotesIndex title={NOTE_TYPES[props.type].plural} notes={props.notes} current={props.type} />
     </Base>
   ) : (
     <Base accent="drift" title={props.note.data.title} description={props.note.data.summary} ogType="article">
