@@ -6,13 +6,13 @@ sector: Funder reporting
 order: 4
 featured: true
 exhibit: ../../assets/work/funder-report-network.png
-exhibitAlt: "Illustrative network diagram. Two years of survey responses and financial documents connect through jobs, worker ownership and revenue to one funder impact report at the center."
+exhibitAlt: "Illustrative network diagram. Two years of survey responses and financial documents connect through jobs, worker ownership, and revenue to one funder impact report at the center."
 exhibitCaption: Illustrative example of the records combined into one funder report.
 ---
 
 ### The challenge
 
-A nonprofit supporting worker-owned businesses needed to tell funders what participating cooperatives reported about jobs, ownership and revenue. The records were spread across surveys and financial documents.
+A nonprofit supporting worker-owned businesses needed to tell funders what participating cooperatives reported about jobs, ownership, and revenue. The records were spread across surveys and financial documents.
 
 ### The assessment
 

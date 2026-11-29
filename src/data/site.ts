@@ -25,12 +25,12 @@ export const ENGAGEMENTS = {
     anchor: 'project-consulting',
     label: 'Get something done',
     name: 'Project-based and ongoing consulting',
-    summary: 'Bring us a specific project to research, analyze, build or improve, or ask about ongoing support.',
+    summary: 'Bring us a specific project to research, analyze, build, or improve, or ask about ongoing support.',
     brief: 'A defined project or ongoing support',
   },
 } as const;
 
-export const SERVICE_DESCRIPTION = 'Data, research and AI consulting for mission-driven organizations';
+export const SERVICE_DESCRIPTION = 'Data, research, and AI consulting for mission-driven organizations';
 
 export const BOOKING_URL = 'https://calendar.app.google/ohQmbuZoB2KJomYH7';
 
