@@ -101,7 +101,8 @@ const figures = [
     </div>
     {nextEvent && (
       <div class="home-event__next">
-        <p class="mono">Upcoming event · <time datetime={isoDate(nextEvent.data.date)}>{formatDate(nextEvent.data.date)}</time> · {nextEvent.data.time}</p>
+        <p class="mono">Upcoming event</p>
+        <p class="mono"><time datetime={isoDate(nextEvent.data.date)}>{formatDate(nextEvent.data.date)}</time> · {nextEvent.data.time}</p>
         <p>{nextEvent.data.title}</p>
       </div>
     )}
