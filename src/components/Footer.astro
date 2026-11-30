@@ -1,6 +1,13 @@
 ---
 import NetworkAccent from './NetworkAccent.astro';
 import { FOOTER_LINE, LINKEDIN_URL, PRODUCTS, RELAYERED, SITE_NAME, SERVICE_DESCRIPTION } from '../data/site';
+
+/** Related ventures, listed alphabetically as they read. */
+const label = (v: { prefix: string; name: string }) => (v.prefix ? `${v.prefix}: ${v.name}` : v.name);
+const ventures = [
+  { prefix: 'Fabrication', ...RELAYERED },
+  ...Object.values(PRODUCTS).map((p) => ({ prefix: '', ...p })),
+].sort((a, b) => label(a).localeCompare(label(b)));
 ---
 
 <footer class="site-footer">
@@ -25,9 +32,13 @@ import { FOOTER_LINE, LINKEDIN_URL, PRODUCTS, RELAYERED, SITE_NAME, SERVICE_DESC
       <div>
         <p class="site-footer__ventures" id="footer-ventures">Related ventures</p>
         <ul role="list" aria-labelledby="footer-ventures">
-          <li>Fabrication:&nbsp;{RELAYERED.live ? <a href={RELAYERED.url}>{RELAYERED.name}</a> : RELAYERED.name}</li>
           {
-            Object.values(PRODUCTS).map((p) => <li>{p.live ? <a href={p.url}>{p.name}</a> : p.name}</li>)
+            ventures.map((v) => (
+              <li>
+                {v.prefix && `${v.prefix}: `}
+                {v.live ? <a href={v.url}>{v.name}</a> : v.name}
+              </li>
+            ))
           }
         </ul>
       </div>
