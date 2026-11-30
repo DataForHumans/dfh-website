@@ -173,10 +173,13 @@
   margin: 0 0 var(--space-3);
 }
 
+/* One frame for every product video, whatever its source shape. */
 .product-list__media video {
   display: block;
   width: 100%;
   height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
   background: var(--cream);
   border: 1px solid var(--rule);
 }
