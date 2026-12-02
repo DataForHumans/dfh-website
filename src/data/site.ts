@@ -44,7 +44,7 @@ export const LINKEDIN_URL = 'https://www.linkedin.com/company/data-for-humans/';
  * launched: its name still shows, as plain text, so we never ship a dead link.
  * The link checker in CI catches a live site that goes down.
  */
-export const RELAYERED = { name: 'Relayered Design', url: 'https://relayered.design/', live: false };
+export const RELAYERED = { name: 'Relayered Design', url: 'https://relayered.design/', live: true };
 
 export const NAV = [
   { href: '/', label: 'Home' },
