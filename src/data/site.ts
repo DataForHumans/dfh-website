@@ -59,12 +59,7 @@ export const NAV = [
 /** Products that live on their own sites. Shown on /services/ and in the footer. */
 export const PRODUCTS = {
   donorOverlap: { name: 'Donor Overlap', url: 'https://donoroverlap.com/', domain: 'donoroverlap.com', live: true },
-  // Temporary destination until the permanent Footprint Review domain is ready.
-  footprintReview: {
-    name: 'Footprint Review',
-    url: 'https://footprint-review-site.twilight-silence-2539.workers.dev/',
-    live: true,
-  },
+  footprintReview: { name: 'Footprint Review', url: 'https://footprintreview.com/', domain: 'footprintreview.com', live: true },
 };
 
 export const FOOTER_LINE =
